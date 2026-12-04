@@ -1,0 +1,2008 @@
+{
+"screens": {
+"Review deadline change": {
+"id": "116:1076",
+"html": "<div class=\"krt45jt\"><div class=\"k1eo1ck6\"><div class=\"k5u3xev\"><p class=\"t k1lbakzk\">9:41</p><p class=\"t kv3e4sh\">▮▮▮ • ▰</p></div><div class=\"k1kdrogi\"><i class=\"ic k9nk5si\" data-svg=\"v1m28tok\"></i><p class=\"t ku2075j\">STUDY AGENT</p></div><p class=\"t km6xaja\">Review deadline change</p><p class=\"t k1xp5coy\">Gmail · One change to review</p></div><div class=\"k66c9q3\"><div class=\"k1jyhum4\"><p class=\"t kczu0e0\">Lab Report 2 · CSEC 140</p><p class=\"t k12xzf7j\">Instructor email · Oct 25</p></div><div class=\"k1wi0h3g\"><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">Current deadline</p><p class=\"t kaae39n\" data-t=\"188:113\">Thursday, November 12</p></div></div><div class=\"k1wi0h3g\" data-v=\"119:101\" data-name=\"Suggested deadline\"><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">Suggested deadline</p><p class=\"t kaae39n\">Tuesday, November 10 · 2 days earlier</p></div></div><button class=\"kh05rp5\" data-v=\"119:101\" data-tap=\"116:1099\" data-name=\"go::$dateYes::click\"><p class=\"t k1qv5ob8\">Approve new date</p></button><button class=\"k1eb9lwl\" data-v=\"119:101\" data-tap=\"116:1101\" data-name=\"go::$dateNo::click\"><p class=\"t knxc6jp\">Keep old date</p></button><div class=\"kh5g7eh\" data-v=\"119:100\" data-name=\"Deadline updated\"><p class=\"t kvdx0al\" data-t=\"119:102\">Deadline updated</p><p class=\"t k9r96xk\" data-t=\"119:103\">View the deadline and revised score on your dashboard.</p></div><button class=\"k13o3wqa\" data-tap=\"116:1106\" data-name=\"go::home::click\"><p class=\"t k12377if\">View dashboard</p></button></div><div class=\"kqrrz20\"><button class=\"k1wqfkeo\" data-tap=\"116:1109\" data-name=\"go::home::click\"><i class=\"ic ks8061e\" data-svg=\"vfluvln\"></i><p class=\"t kp8rz43\">Home</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1113\" data-name=\"go::board::click\"><i class=\"ic ks8061e\" data-svg=\"v1pqxaqw\"></i><p class=\"t kp8rz43\">Plan</p></button><button class=\"kq072zb\" data-tap=\"116:1118\" data-name=\"go::import3::click\"><i class=\"ic ks8061e\" data-svg=\"vlpnf8m\"></i><p class=\"t k1du07u8\">Add</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1123\" data-name=\"go::settings::click\"><i class=\"ic ks8061e\" data-svg=\"v14cvh69\"></i><p class=\"t kp8rz43\">Settings</p></button></div></div>"
+},
+"Link myCourses": {
+"id": "116:1129",
+"html": "<div class=\"krt45jt\"><div class=\"k1eo1ck6\"><div class=\"k5u3xev\"><p class=\"t k1lbakzk\">9:41</p><p class=\"t kv3e4sh\">▮▮▮ • ▰</p></div><div class=\"k1kdrogi\"><i class=\"ic k9nk5si\" data-svg=\"v13b46ec\"></i><p class=\"t ku2075j\">STUDY AGENT</p></div><p class=\"t km6xaja\">Link myCourses</p><p class=\"t k1xp5coy\">Sign in with RIT</p></div><div class=\"k66c9q3\"><div class=\"k149kqdk\"><p class=\"t k6yu0cs\">Continue with RIT</p><p class=\"t k1crf6qz\">Study Agent only reads your course deadlines.</p></div><button class=\"kh05rp5\" data-tap=\"116:1144\" data-name=\"go::$connectRit::click\"><p class=\"t k1qv5ob8\">Continue with RIT account</p></button><button class=\"k13o3wqa\" data-tap=\"116:1146\" data-name=\"go::firstRun::click\"><p class=\"t k12377if\">Cancel</p></button></div><div class=\"kqrrz20\"><button class=\"kq072zb\" data-tap=\"116:1149\" data-name=\"go::home::click\"><i class=\"ic ks8061e\" data-svg=\"vvpuoj3\"></i><p class=\"t k1du07u8\">Home</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1153\" data-name=\"go::board::click\"><i class=\"ic ks8061e\" data-svg=\"v1pqxaqw\"></i><p class=\"t kp8rz43\">Plan</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1158\" data-name=\"go::import3::click\"><i class=\"ic ks8061e\" data-svg=\"v1fpl9cy\"></i><p class=\"t kp8rz43\">Add</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1163\" data-name=\"go::settings::click\"><i class=\"ic ks8061e\" data-svg=\"v17e0soh\"></i><p class=\"t kp8rz43\">Settings</p></button></div></div>"
+},
+"Syllabus picker": {
+"id": "116:1168",
+"html": "<div class=\"krt45jt\"><div class=\"k1eo1ck6\"><div class=\"k5u3xev\"><p class=\"t k1lbakzk\">9:41</p><p class=\"t kv3e4sh\">▮▮▮ • ▰</p></div><div class=\"k1kdrogi\"><i class=\"ic k9nk5si\" data-svg=\"v114mbz8\"></i><p class=\"t ku2075j\">STUDY AGENT</p></div><p class=\"t km6xaja\">Upload a syllabus</p><p class=\"t k1xp5coy\">Pick a syllabus PDF</p></div><div class=\"k66c9q3\"><div class=\"kk2h2s4\"><p class=\"t k15lb4cl\">Recent files</p></div><button class=\"k1wi0h3g\" data-tap=\"116:1182\" data-name=\"go::$syllabus::click\"><p class=\"t kywqihz\">↗</p><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">CSEC140_Syllabus.pdf</p><p class=\"t kaae39n\">PDF · 12 pages</p></div></button><button class=\"k13o3wqa\" data-tap=\"116:1187\" data-name=\"go::firstRun::click\"><p class=\"t k12377if\">Cancel</p></button></div><div class=\"kqrrz20\"><button class=\"kq072zb\" data-tap=\"116:1190\" data-name=\"go::home::click\"><i class=\"ic ks8061e\" data-svg=\"vvpuoj3\"></i><p class=\"t k1du07u8\">Home</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1194\" data-name=\"go::board::click\"><i class=\"ic ks8061e\" data-svg=\"v1pqxaqw\"></i><p class=\"t kp8rz43\">Plan</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1199\" data-name=\"go::import3::click\"><i class=\"ic ks8061e\" data-svg=\"vl9l4ch\"></i><p class=\"t kp8rz43\">Add</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1204\" data-name=\"go::settings::click\"><i class=\"ic ks8061e\" data-svg=\"v1rdpg41\"></i><p class=\"t kp8rz43\">Settings</p></button></div></div>"
+},
+"Review milestones": {
+"id": "116:1209",
+"html": "<div class=\"krt45jt\"><div class=\"k1eo1ck6\"><div class=\"k5u3xev\"><p class=\"t k1lbakzk\">9:41</p><p class=\"t kv3e4sh\">▮▮▮ • ▰</p></div><div class=\"k1kdrogi\"><i class=\"ic k9nk5si\" data-svg=\"v69orvo\"></i><p class=\"t ku2075j\">STUDY AGENT</p></div><p class=\"t km6xaja\">Review milestones</p><p class=\"t k1xp5coy\">CSEC140_Syllabus.pdf</p></div><div class=\"k66c9q3\"><div class=\"kk2h2s4\"><p class=\"t k15lb4cl\">Detected milestones</p><p class=\"t kowbzb4\">CSEC 140 · 5 FOUND</p></div><button class=\"k1wi0h3g\" data-tap=\"116:1224\" data-name=\"go::$syl0::click\"><p class=\"t kywqihz\" data-t=\"119:121\">☑</p><div class=\"k1okx6s4\"><p class=\"t k1sf6xlw\" data-t=\"119:122\">Reading: Ch. 6</p><p class=\"t k2ujzk3\">Mon Nov 2</p></div><div class=\"k4l4zia\"><p class=\"t k1m9kr34\">Syllabus</p></div></button><button class=\"k1wi0h3g\" data-tap=\"116:1231\" data-name=\"go::$syl1::click\"><p class=\"t kywqihz\" data-t=\"119:124\">☑</p><div class=\"k1okx6s4\"><p class=\"t k1sf6xlw\" data-t=\"119:125\">Lab Report 2</p><p class=\"t k2ujzk3\">Thu Nov 12</p></div><div class=\"k4l4zia\"><p class=\"t k1m9kr34\">Syllabus</p></div></button><button class=\"k1wi0h3g\" data-tap=\"116:1238\" data-name=\"go::$syl2::click\"><p class=\"t kywqihz\" data-t=\"119:127\">☑</p><div class=\"k1okx6s4\"><p class=\"t k1sf6xlw\" data-t=\"119:128\">Midterm Exam</p><p class=\"t k2ujzk3\">Tue Nov 17</p></div><div class=\"k4l4zia\"><p class=\"t k1m9kr34\">Syllabus</p></div></button><button class=\"k1wi0h3g\" data-tap=\"116:1245\" data-name=\"go::$syl3::click\"><p class=\"t kywqihz\" data-t=\"119:130\">☑</p><div class=\"k1okx6s4\"><p class=\"t k1sf6xlw\" data-t=\"119:131\">Lab Report 3</p><p class=\"t k2ujzk3\">Thu Dec 3</p></div><div class=\"k4l4zia\"><p class=\"t k1m9kr34\">Syllabus</p></div></button><button class=\"k1wi0h3g\" data-tap=\"116:1252\" data-name=\"go::$syl4::click\"><p class=\"t kywqihz\" data-t=\"119:133\">☐</p><div class=\"k1okx6s4\"><p class=\"t k1sf6xlw\" data-t=\"119:134\">Final Project</p><p class=\"t k2ujzk3\">Tue Dec 15</p></div><div class=\"k4l4zia\"><p class=\"t k1m9kr34\">Syllabus</p></div></button><div class=\"k1peobm2\"><button class=\"khj3qpv\" data-tap=\"116:1260\" data-name=\"go::syllabusEdit::click\"><p class=\"t knxc6jp\">Edit milestone</p></button><button class=\"knmfd5r\" data-tap=\"116:1262\" data-name=\"go::$saveSyllabus::click\"><p class=\"t k1qv5ob8\" data-t=\"119:115\">Add selected (4)</p></button></div><button class=\"k13o3wqa\" data-tap=\"116:1264\" data-name=\"go::firstRun::click\"><p class=\"t k12377if\">Cancel</p></button></div><div class=\"kqrrz20\"><button class=\"kq072zb\" data-tap=\"116:1267\" data-name=\"go::home::click\"><i class=\"ic ks8061e\" data-svg=\"vvpuoj3\"></i><p class=\"t k1du07u8\">Home</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1271\" data-name=\"go::board::click\"><i class=\"ic ks8061e\" data-svg=\"v1pqxaqw\"></i><p class=\"t kp8rz43\">Plan</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1276\" data-name=\"go::import3::click\"><i class=\"ic ks8061e\" data-svg=\"v1mv1e7a\"></i><p class=\"t kp8rz43\">Add</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1281\" data-name=\"go::settings::click\"><i class=\"ic ks8061e\" data-svg=\"v14cvh69\"></i><p class=\"t kp8rz43\">Settings</p></button></div></div>"
+},
+"Syllabus imported": {
+"id": "116:1286",
+"html": "<div class=\"krt45jt\"><div class=\"k1eo1ck6\"><div class=\"k5u3xev\"><p class=\"t k1lbakzk\">9:41</p><p class=\"t kv3e4sh\">▮▮▮ • ▰</p></div><div class=\"k1kdrogi\"><i class=\"ic k9nk5si\" data-svg=\"v1ey0k3o\"></i><p class=\"t ku2075j\">STUDY AGENT</p></div><p class=\"t km6xaja\">Syllabus imported</p><p class=\"t k1xp5coy\">CSEC 140 · Syllabus</p></div><div class=\"k66c9q3\"><div class=\"kh5g7eh\"><p class=\"t kvdx0al\">Milestones added to To do</p><p class=\"t k9r96xk\">CSEC 140 is now in your courses.</p></div><div class=\"kk2h2s4\"><p class=\"t k15lb4cl\">Saved milestones</p></div><div class=\"k1wi0h3g\" data-v=\"119:120\" data-name=\"Reading: Ch. 6\"><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\" data-t=\"119:122\">Reading: Ch. 6</p><p class=\"t kaae39n\">Mon Nov 2</p></div></div><div class=\"k1wi0h3g\" data-v=\"119:123\" data-name=\"Lab Report 2\"><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\" data-t=\"119:125\">Lab Report 2</p><p class=\"t kaae39n\">Thu Nov 12</p></div></div><div class=\"k1wi0h3g\" data-v=\"119:126\" data-name=\"Midterm Exam\"><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\" data-t=\"119:128\">Midterm Exam</p><p class=\"t kaae39n\">Tue Nov 17</p></div></div><div class=\"k1wi0h3g\" data-v=\"119:129\" data-name=\"Lab Report 3\"><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\" data-t=\"119:131\">Lab Report 3</p><p class=\"t kaae39n\">Thu Dec 3</p></div></div><div class=\"k1wi0h3g\" data-v=\"119:132\" data-name=\"Final Project\"><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\" data-t=\"119:134\">Final Project</p><p class=\"t kaae39n\">Tue Dec 15</p></div></div><button class=\"kh05rp5\" data-tap=\"116:1323\" data-name=\"go::home::click\"><p class=\"t k1qv5ob8\">View dashboard</p></button></div><div class=\"kqrrz20\"><button class=\"kq072zb\" data-tap=\"116:1326\" data-name=\"go::home::click\"><i class=\"ic ks8061e\" data-svg=\"vvpuoj3\"></i><p class=\"t k1du07u8\">Home</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1330\" data-name=\"go::board::click\"><i class=\"ic ks8061e\" data-svg=\"v1pqxaqw\"></i><p class=\"t kp8rz43\">Plan</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1335\" data-name=\"go::import3::click\"><i class=\"ic ks8061e\" data-svg=\"v1mv1e7a\"></i><p class=\"t kp8rz43\">Add</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1340\" data-name=\"go::settings::click\"><i class=\"ic ks8061e\" data-svg=\"v14cvh69\"></i><p class=\"t kp8rz43\">Settings</p></button></div></div>"
+},
+"Edit milestone": {
+"id": "116:1346",
+"html": "<div class=\"krt45jt\"><div class=\"k1eo1ck6\"><div class=\"k5u3xev\"><p class=\"t k1lbakzk\">9:41</p><p class=\"t kv3e4sh\">▮▮▮ • ▰</p></div><div class=\"k1kdrogi\"><i class=\"ic k9nk5si\" data-svg=\"v7ns6w4\"></i><p class=\"t ku2075j\">STUDY AGENT</p></div><p class=\"t km6xaja\">Edit milestone</p><p class=\"t k1xp5coy\">CSEC140_Syllabus.pdf</p></div><div class=\"k66c9q3\"><div class=\"kk2h2s4\"><p class=\"t k15lb4cl\">Choose a corrected title</p></div><button class=\"k1wi0h3g\" data-tap=\"116:1360\" data-name=\"go::$sylEdit0::click\"><p class=\"t kywqihz\">✎</p><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">Reading: Ch. 6</p><p class=\"t kaae39n\">Read chapter 6</p></div></button><button class=\"k1wi0h3g\" data-tap=\"116:1365\" data-name=\"go::$sylEdit1::click\"><p class=\"t kywqihz\">✎</p><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">Lab Report 2</p><p class=\"t kaae39n\">Lab 2 report</p></div></button><button class=\"k1wi0h3g\" data-tap=\"116:1370\" data-name=\"go::$sylEdit2::click\"><p class=\"t kywqihz\">✎</p><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">Midterm Exam</p><p class=\"t kaae39n\">Midterm exam review</p></div></button><button class=\"k1wi0h3g\" data-tap=\"116:1375\" data-name=\"go::$sylEdit3::click\"><p class=\"t kywqihz\">✎</p><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">Lab Report 3</p><p class=\"t kaae39n\">Lab 3 report</p></div></button><button class=\"k1wi0h3g\" data-tap=\"116:1380\" data-name=\"go::$sylEdit4::click\"><p class=\"t kywqihz\">✎</p><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">Final Project</p><p class=\"t kaae39n\">Final project submission</p></div></button><button class=\"k13o3wqa\" data-tap=\"116:1385\" data-name=\"go::syllabus15::click\"><p class=\"t k12377if\">Back to review</p></button></div><div class=\"kqrrz20\"><button class=\"kq072zb\" data-tap=\"116:1388\" data-name=\"go::home::click\"><i class=\"ic ks8061e\" data-svg=\"vvpuoj3\"></i><p class=\"t k1du07u8\">Home</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1392\" data-name=\"go::board::click\"><i class=\"ic ks8061e\" data-svg=\"v1pqxaqw\"></i><p class=\"t kp8rz43\">Plan</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1397\" data-name=\"go::import3::click\"><i class=\"ic ks8061e\" data-svg=\"v1fpl9cy\"></i><p class=\"t kp8rz43\">Add</p></button><button class=\"k1wqfkeo\" data-tap=\"116:1402\" data-name=\"go::settings::click\"><i class=\"ic ks8061e\" data-svg=\"v17e0soh\"></i><p class=\"t kp8rz43\">Settings</p></button></div></div>"
+}
+},
+"css": {
+"k1lbakzk": "flex-shrink:0;font-size:13px;font-weight:600;color:var(--c-ink);white-space:pre;",
+"kv3e4sh": "flex-shrink:0;font-size:12px;font-weight:600;color:var(--c-ink);white-space:pre;",
+"k5u3xev": "flex-shrink:0;width:362px;height:27px;position:relative;display:flex;flex-direction:row;justify-content:space-between;align-items:center;overflow:hidden;",
+"k9nk5si": "flex-shrink:0;width:25px;height:25px;",
+"ku2075j": "flex-shrink:0;font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--c-indigoInk);white-space:pre;",
+"k1kdrogi": "flex-shrink:0;position:relative;display:flex;flex-direction:row;gap:8px;justify-content:flex-start;align-items:center;overflow:hidden;",
+"km6xaja": "flex-shrink:0;width:362px;font-size:29px;font-weight:700;letter-spacing:-0.7px;color:var(--c-ink);white-space:pre-wrap;",
+"k1xp5coy": "flex-shrink:0;width:362px;font-size:12px;font-weight:500;color:var(--c-muted);white-space:pre-wrap;",
+"k1eo1ck6": "flex-shrink:0;width:402px;position:relative;display:flex;flex-direction:column;gap:6px;padding:9px 20px 7px 20px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"kczu0e0": "flex-shrink:0;width:332px;font-size:16px;font-weight:600;color:var(--c-amberInk);white-space:pre-wrap;",
+"k12xzf7j": "flex-shrink:0;width:332px;font-size:13px;font-weight:400;color:var(--c-amberInk);white-space:pre-wrap;",
+"k1jyhum4": "flex-shrink:0;width:362px;background:var(--c-amber);border-radius:16px;position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 14px 14px 14px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"kkrfnjg": "flex-shrink:0;width:278px;font-size:14px;font-weight:600;color:var(--c-ink);white-space:pre-wrap;",
+"kaae39n": "flex-shrink:0;width:278px;font-size:11px;font-weight:500;color:var(--c-muted);white-space:pre-wrap;",
+"k1okx6s4": "flex-shrink:0;position:relative;display:flex;flex-direction:column;gap:3px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"k1wi0h3g": "flex-shrink:0;width:362px;height:54px;background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);border-radius:12px;position:relative;display:flex;flex-direction:row;gap:5px;padding:0px 8px 0px 11px;justify-content:flex-start;align-items:center;overflow:hidden;",
+"k1qv5ob8": "flex-shrink:0;font-size:14px;font-weight:600;color:var(--c-onAction);white-space:pre;",
+"kh05rp5": "flex-shrink:0;width:362px;height:48px;background:var(--c-action);border-radius:12px;position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;",
+"knxc6jp": "flex-shrink:0;font-size:14px;font-weight:600;color:var(--c-indigoInk);white-space:pre;",
+"k1eb9lwl": "flex-shrink:0;width:362px;height:48px;background:var(--c-indigo);border-radius:12px;position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;",
+"kvdx0al": "flex-shrink:0;width:330px;font-size:14px;font-weight:600;color:var(--c-tealInk);white-space:pre-wrap;",
+"k9r96xk": "flex-shrink:0;width:330px;font-size:12px;font-weight:500;color:var(--c-tealInk);white-space:pre-wrap;",
+"kh5g7eh": "flex-shrink:0;width:362px;background:var(--c-teal);border-radius:16px;position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 14px 14px 14px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"k12377if": "flex-shrink:0;font-size:14px;font-weight:600;color:var(--c-ink);white-space:pre;",
+"k13o3wqa": "flex-shrink:0;width:362px;height:48px;background:var(--c-surface);border-radius:12px;position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;",
+"k66c9q3": "flex-shrink:0;width:402px;height:666px;position:relative;display:flex;flex-direction:column;gap:9px;padding:4px 20px 8px 20px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"ks8061e": "flex-shrink:0;width:22px;height:22px;",
+"kp8rz43": "flex-shrink:0;font-size:11px;font-weight:600;color:var(--c-muted);white-space:pre;",
+"k1wqfkeo": "flex-shrink:0;width:91px;height:54px;border-radius:12px;position:relative;display:flex;flex-direction:column;gap:4px;justify-content:center;align-items:center;overflow:hidden;",
+"k1du07u8": "flex-shrink:0;font-size:11px;font-weight:600;color:var(--c-action);white-space:pre;",
+"kq072zb": "flex-shrink:0;width:91px;height:54px;background:var(--c-indigo);border-radius:12px;position:relative;display:flex;flex-direction:column;gap:4px;justify-content:center;align-items:center;overflow:hidden;",
+"kqrrz20": "flex-shrink:0;width:402px;height:73px;background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);position:relative;display:flex;flex-direction:row;padding:0px 19px 0px 19px;justify-content:center;align-items:center;overflow:hidden;",
+"krt45jt": "width:402px;height:874px;background:var(--c-canvas);border-radius:24px;position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"k6yu0cs": "flex-shrink:0;width:332px;font-size:16px;font-weight:600;color:var(--c-violetInk);white-space:pre-wrap;",
+"k1crf6qz": "flex-shrink:0;width:332px;font-size:13px;font-weight:400;color:var(--c-violetInk);white-space:pre-wrap;",
+"k149kqdk": "flex-shrink:0;width:362px;background:var(--c-violet);border-radius:16px;position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 14px 14px 14px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"k15lb4cl": "flex-shrink:0;font-size:16px;font-weight:600;color:var(--c-ink);white-space:pre;",
+"kk2h2s4": "flex-shrink:0;width:362px;position:relative;display:flex;flex-direction:row;justify-content:space-between;align-items:center;overflow:hidden;",
+"kywqihz": "flex-shrink:0;width:24px;font-size:16px;font-weight:600;color:var(--c-action);white-space:pre-wrap;",
+"kowbzb4": "flex-shrink:0;font-size:11px;font-weight:500;color:var(--c-muted);white-space:pre;",
+"k1sf6xlw": "flex-shrink:0;width:216px;font-size:14px;font-weight:600;color:var(--c-ink);white-space:pre-wrap;",
+"k2ujzk3": "flex-shrink:0;width:216px;font-size:11px;font-weight:500;color:var(--c-muted);white-space:pre-wrap;",
+"k1m9kr34": "flex-shrink:0;font-size:11px;font-weight:600;color:var(--c-indigoInk);white-space:pre;",
+"k4l4zia": "flex-shrink:0;background:var(--c-indigo);border-radius:7px;position:relative;display:flex;flex-direction:row;gap:8px;padding:4px 8px 4px 8px;justify-content:flex-start;align-items:center;overflow:hidden;",
+"khj3qpv": "flex-shrink:0;width:177px;height:48px;background:var(--c-indigo);border-radius:12px;position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;",
+"knmfd5r": "flex-shrink:0;width:177px;height:48px;background:var(--c-action);border-radius:12px;position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;",
+"k1peobm2": "flex-shrink:0;width:362px;position:relative;display:flex;flex-direction:row;gap:8px;justify-content:flex-start;align-items:center;overflow:hidden;"
+},
+"svgRef": {
+"v1m28tok": "121:175",
+"vfluvln": "116:1110",
+"v1pqxaqw": "116:1114",
+"vlpnf8m": "116:1119",
+"v14cvh69": "116:1124",
+"v13b46ec": "121:179",
+"vvpuoj3": "116:1150",
+"v1fpl9cy": "116:1159",
+"v17e0soh": "116:1164",
+"v114mbz8": "121:183",
+"vl9l4ch": "116:1200",
+"v1rdpg41": "116:1205",
+"v69orvo": "121:187",
+"v1mv1e7a": "116:1277",
+"v1ey0k3o": "121:191",
+"v7ns6w4": "121:195"
+},
+"reactions": {
+"116:1099": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:100",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:101",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:102",
+"e": {
+"k": "Deadline updated"
+}
+},
+{
+"s": "119:103",
+"e": {
+"k": "Lab Report 2 is now due Tue Nov 10."
+}
+},
+{
+"s": "119:104",
+"e": {
+"k": "Due Tue Nov 10 · 2 h"
+}
+},
+{
+"s": "119:70",
+"e": {
+"k": "50%"
+}
+},
+{
+"s": "119:68",
+"e": {
+"k": "60%"
+}
+},
+{
+"s": "188:113",
+"e": {
+"k": "Tuesday, November 10"
+}
+}
+]
+}
+],
+"116:1101": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:100",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:101",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:102",
+"e": {
+"k": "Original deadline kept"
+}
+},
+{
+"s": "119:103",
+"e": {
+"k": "Lab Report 2 is still due Thu Nov 12."
+}
+},
+{
+"s": "119:104",
+"e": {
+"k": "Due Thu Nov 12 · 2 h"
+}
+},
+{
+"s": "119:70",
+"e": {
+"k": "75%"
+}
+},
+{
+"s": "119:68",
+"e": {
+"k": "66%"
+}
+},
+{
+"s": "188:113",
+"e": {
+"k": "Thursday, November 12"
+}
+}
+]
+}
+],
+"116:1106": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1109": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1113": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1118": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1123": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Settings",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1144": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "178:138",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:95",
+"e": {
+"k": "Connected · Tap to disconnect"
+}
+},
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": null
+}
+]
+}
+],
+"116:1146": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "First-run dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1149": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1153": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1158": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1163": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Settings",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1182": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:114",
+"e": {
+"k": 4
+}
+},
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (4)"
+}
+},
+{
+"s": "119:122",
+"e": {
+"k": "Reading: Ch. 6"
+}
+},
+{
+"s": "119:120",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:121",
+"e": {
+"k": "☑"
+}
+},
+{
+"s": "119:125",
+"e": {
+"k": "Lab Report 2"
+}
+},
+{
+"s": "119:123",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:124",
+"e": {
+"k": "☑"
+}
+},
+{
+"s": "119:128",
+"e": {
+"k": "Midterm Exam"
+}
+},
+{
+"s": "119:126",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:127",
+"e": {
+"k": "☑"
+}
+},
+{
+"s": "119:131",
+"e": {
+"k": "Lab Report 3"
+}
+},
+{
+"s": "119:129",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:130",
+"e": {
+"k": "☑"
+}
+},
+{
+"s": "119:134",
+"e": {
+"k": "Final Project"
+}
+},
+{
+"s": "119:132",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:133",
+"e": {
+"k": "☐"
+}
+},
+{
+"go": "Review milestones",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1187": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "First-run dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1190": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1194": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1199": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1204": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Settings",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1224": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:120"
+},
+{
+"k": true
+}
+]
+},
+"a": [
+{
+"s": "119:120",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:121",
+"e": {
+"k": "☐"
+}
+},
+{
+"s": "119:114",
+"e": {
+"f": "SUBTRACTION",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 1
+}
+]
+}
+}
+]
+},
+{
+"c": null,
+"a": [
+{
+"s": "119:120",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:121",
+"e": {
+"k": "☑"
+}
+},
+{
+"s": "119:114",
+"e": {
+"f": "ADDITION",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 1
+}
+]
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 0
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (0)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 1
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (1)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 2
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (2)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 3
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (3)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 4
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (4)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 5
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (5)"
+}
+}
+]
+}
+]
+}
+]
+}
+],
+"116:1231": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:123"
+},
+{
+"k": true
+}
+]
+},
+"a": [
+{
+"s": "119:123",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:124",
+"e": {
+"k": "☐"
+}
+},
+{
+"s": "119:114",
+"e": {
+"f": "SUBTRACTION",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 1
+}
+]
+}
+}
+]
+},
+{
+"c": null,
+"a": [
+{
+"s": "119:123",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:124",
+"e": {
+"k": "☑"
+}
+},
+{
+"s": "119:114",
+"e": {
+"f": "ADDITION",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 1
+}
+]
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 0
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (0)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 1
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (1)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 2
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (2)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 3
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (3)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 4
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (4)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 5
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (5)"
+}
+}
+]
+}
+]
+}
+]
+}
+],
+"116:1238": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:126"
+},
+{
+"k": true
+}
+]
+},
+"a": [
+{
+"s": "119:126",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:127",
+"e": {
+"k": "☐"
+}
+},
+{
+"s": "119:114",
+"e": {
+"f": "SUBTRACTION",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 1
+}
+]
+}
+}
+]
+},
+{
+"c": null,
+"a": [
+{
+"s": "119:126",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:127",
+"e": {
+"k": "☑"
+}
+},
+{
+"s": "119:114",
+"e": {
+"f": "ADDITION",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 1
+}
+]
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 0
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (0)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 1
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (1)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 2
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (2)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 3
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (3)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 4
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (4)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 5
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (5)"
+}
+}
+]
+}
+]
+}
+]
+}
+],
+"116:1245": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:129"
+},
+{
+"k": true
+}
+]
+},
+"a": [
+{
+"s": "119:129",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:130",
+"e": {
+"k": "☐"
+}
+},
+{
+"s": "119:114",
+"e": {
+"f": "SUBTRACTION",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 1
+}
+]
+}
+}
+]
+},
+{
+"c": null,
+"a": [
+{
+"s": "119:129",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:130",
+"e": {
+"k": "☑"
+}
+},
+{
+"s": "119:114",
+"e": {
+"f": "ADDITION",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 1
+}
+]
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 0
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (0)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 1
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (1)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 2
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (2)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 3
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (3)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 4
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (4)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 5
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (5)"
+}
+}
+]
+}
+]
+}
+]
+}
+],
+"116:1252": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:132"
+},
+{
+"k": true
+}
+]
+},
+"a": [
+{
+"s": "119:132",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:133",
+"e": {
+"k": "☐"
+}
+},
+{
+"s": "119:114",
+"e": {
+"f": "SUBTRACTION",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 1
+}
+]
+}
+}
+]
+},
+{
+"c": null,
+"a": [
+{
+"s": "119:132",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:133",
+"e": {
+"k": "☑"
+}
+},
+{
+"s": "119:114",
+"e": {
+"f": "ADDITION",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 1
+}
+]
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 0
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (0)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 1
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (1)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 2
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (2)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 3
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (3)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 4
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (4)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 5
+}
+]
+},
+"a": [
+{
+"s": "119:115",
+"e": {
+"k": "Add selected (5)"
+}
+}
+]
+}
+]
+}
+]
+}
+],
+"116:1260": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Edit milestone",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1262": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:114"
+},
+{
+"k": 0
+}
+]
+},
+"a": []
+},
+{
+"c": null,
+"a": [
+{
+"go": "Syllabus imported",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+]
+}
+]
+}
+],
+"116:1264": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "First-run dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1267": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1271": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1276": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1281": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Settings",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1323": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1326": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1330": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1335": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1340": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Settings",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1360": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:122",
+"e": {
+"k": "Read chapter 6"
+}
+},
+{
+"go": "Review milestones",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1365": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:125",
+"e": {
+"k": "Lab 2 report"
+}
+},
+{
+"go": "Review milestones",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1370": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:128",
+"e": {
+"k": "Midterm exam review"
+}
+},
+{
+"go": "Review milestones",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1375": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:131",
+"e": {
+"k": "Lab 3 report"
+}
+},
+{
+"go": "Review milestones",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1380": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:134",
+"e": {
+"k": "Final project submission"
+}
+},
+{
+"go": "Review milestones",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1385": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Review milestones",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1388": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1392": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1397": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:1402": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Settings",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+]
+},
+"fails": []
+}

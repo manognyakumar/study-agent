@@ -1,0 +1,2400 @@
+{
+"screens": {
+"Plan Hub": {
+"id": "116:319",
+"html": "<div class=\"krt45jt\"><div class=\"k1eo1ck6\"><div class=\"k5u3xev\"><p class=\"t k1lbakzk\">9:41</p><p class=\"t kv3e4sh\">▮▮▮ • ▰</p></div><div class=\"k1kdrogi\"><i class=\"ic k9nk5si\" data-svg=\"vfvz2ot\"></i><p class=\"t ku2075j\">STUDY AGENT</p></div><p class=\"t km6xaja\">Plan Hub</p><p class=\"t k1xp5coy\">Monday, October 26</p></div><div class=\"k66c9q3\"><div class=\"k1peobm2\"><div class=\"knmfd5r\"><p class=\"t k1qv5ob8\">Kanban</p></div><button class=\"khj3qpv\" data-tap=\"116:334\" data-name=\"go::time::click\"><p class=\"t knxc6jp\">Timetable</p></button></div><div class=\"kk2h2s4\"><p class=\"t k15lb4cl\">Task board</p><p class=\"t kowbzb4\">OCT 26–NOV 1</p></div><div class=\"kxtyqqc\"><div class=\"kcu866e\"><div class=\"kz1x0p2\"><p class=\"t kdycode\">To do</p></div><div class=\"k1okx6s4\" data-v=\"119:76\" data-name=\"Task with move handle\"><button class=\"k683kns\" data-tap=\"116:344\" data-name=\"go::draft2::click\"><p class=\"t kc4djwe\">Project Draft</p><p class=\"t k1fkyahd\">ISTE 120</p><p class=\"t k9vdee5\" data-t=\"119:74\">Fri Oct 30 · 2 h</p><i class=\"ic kpzrykz\" data-svg=\"vy6tuif\"></i><i class=\"ic k1w8ulhn\" data-svg=\"vyck49k\"></i></button><button class=\"keyvzky\" data-tap=\"116:348\" data-name=\"go::$move::drag\"><p class=\"t knxc6jp\">Move</p></button></div><button class=\"k683kns\" data-tap=\"116:350\" data-name=\"go::reading::click\"><p class=\"t kc4djwe\">Reading notes</p><p class=\"t k1fkyahd\">MATH 101</p><p class=\"t k9vdee5\" data-t=\"119:79\">Wed · 1 h</p><i class=\"ic kpzrykz\" data-svg=\"vy6tuif\"></i><i class=\"ic k1w8ulhn\" data-svg=\"vxu2qfs\"></i></button></div><div class=\"kcu866e\"><div class=\"k1cms6o9\"><p class=\"t kukksrx\">In progress</p></div><button class=\"k683kns\" data-v=\"119:77\" data-tap=\"175:110\" data-name=\"go::draft2::click\"><p class=\"t kc4djwe\">Project Draft</p><p class=\"t k1fkyahd\">ISTE 120</p><p class=\"t k9vdee5\" data-t=\"119:74\">Fri Oct 30 · 2 h</p><i class=\"ic kpzrykz\" data-svg=\"vc4o7ew\"></i><i class=\"ic k1w8ulhn\" data-svg=\"vc4o7ep\"></i></button></div><div class=\"kcu866e\"><div class=\"kx9zohk\"><p class=\"t k1llsdgc\">Done</p></div><button class=\"k683kns\" data-v=\"200:107\" data-tap=\"200:132\" data-name=\"go::draft2::click (done)\"><p class=\"t kc4djwe\">Project Draft</p><p class=\"t k1fkyahd\">ISTE 120</p><p class=\"t k9vdee5\">Completed Oct 28</p><i class=\"ic kpzrykz\" data-svg=\"vfsg4uh\"></i><i class=\"ic k1w8ulhn\" data-svg=\"vfsg4u8\"></i></button><div class=\"k683kns\"><p class=\"t kc4djwe\">Chapter 3 Review</p><p class=\"t k1fkyahd\">ISTE 120</p><p class=\"t k9vdee5\">Completed Oct 20</p><i class=\"ic kpzrykz\" data-svg=\"v1skrrvb\"></i><i class=\"ic k1w8ulhn\" data-svg=\"vdrrdsr\"></i></div></div></div><div class=\"k1wi0h3g\" data-v=\"119:109\" data-name=\"New captured task\"><p class=\"t kywqihz\">✓</p><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\" data-t=\"119:105\">Read Ch. 5</p><p class=\"t kaae39n\" data-t=\"119:108\">1.5 hours</p></div></div><div class=\"k1wi0h3g\" data-v=\"119:137\" data-name=\"Math Quiz\"><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\" data-t=\"119:90\">Math Quiz</p><p class=\"t kaae39n\">MATH 101 · To do</p></div></div><div class=\"k1wi0h3g\" data-v=\"119:140\" data-name=\"HW3 Prototyping\"><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">HW3 Prototyping</p><p class=\"t kaae39n\">CIT 260 · To do</p></div></div><button class=\"k1eb9lwl\" data-tap=\"116:381\" data-name=\"go::capture::click\"><p class=\"t knxc6jp\">Add task</p></button></div><div class=\"kqrrz20\"><button class=\"k1wqfkeo\" data-tap=\"116:384\" data-name=\"go::home::click\"><i class=\"ic ks8061e\" data-svg=\"vfluvln\"></i><p class=\"t kp8rz43\">Home</p></button><div class=\"kq072zb\"><i class=\"ic ks8061e\" data-svg=\"vrzao7d\"></i><p class=\"t k1du07u8\">Plan</p></div><button class=\"k1wqfkeo\" data-tap=\"116:393\" data-name=\"go::import3::click\"><i class=\"ic ks8061e\" data-svg=\"v1a3288g\"></i><p class=\"t kp8rz43\">Add</p></button><button class=\"k1wqfkeo\" data-tap=\"116:398\" data-name=\"go::settings::click\"><i class=\"ic ks8061e\" data-svg=\"v17e0soh\"></i><p class=\"t kp8rz43\">Settings</p></button></div></div>"
+},
+"Timetable": {
+"id": "116:403",
+"html": "<div class=\"krt45jt\"><div class=\"k1eo1ck6\"><div class=\"k5u3xev\"><p class=\"t k1lbakzk\">9:41</p><p class=\"t kv3e4sh\">▮▮▮ • ▰</p></div><div class=\"k1kdrogi\"><i class=\"ic k9nk5si\" data-svg=\"v1aq8bp9\"></i><p class=\"t ku2075j\">STUDY AGENT</p></div><p class=\"t km6xaja\">Timetable</p><p class=\"t k1xp5coy\">Oct 26–Nov 1, 2026</p></div><div class=\"k66c9q3\"><div class=\"k1peobm2\"><button class=\"khj3qpv\" data-tap=\"116:416\" data-name=\"go::board::click\"><p class=\"t knxc6jp\">Kanban</p></button><div class=\"knmfd5r\"><p class=\"t k1qv5ob8\">Timetable</p></div></div><div class=\"kb26lxg\"><div class=\"k1m1k0v2\"><p class=\"t k1v84pkx\">Mon</p><p class=\"t ktad9ae\">26</p></div><div class=\"k1m1k0v2\"><p class=\"t k1v84pkx\">Tue</p><p class=\"t ktad9ae\">27</p></div><button class=\"k1r56xjp\" data-v=\"119:80\" data-tap=\"116:427\" data-name=\"go::$wed::click\"><p class=\"t k1td641f\">Wed</p><p class=\"t k2omlrp\">28</p></button><button class=\"k1m1k0v2\" data-v=\"119:81\" data-tap=\"188:116\" data-name=\"go::$wed::click (off)\"><p class=\"t k1v84pkx\">Wed</p><p class=\"t ktad9ae\">28</p></button><button class=\"k1m1k0v2\" data-v=\"119:80\" data-tap=\"116:430\" data-name=\"go::$thu::click\"><p class=\"t k1v84pkx\">Thu</p><p class=\"t ktad9ae\">29</p></button><button class=\"k1r56xjp\" data-v=\"119:81\" data-tap=\"188:119\" data-name=\"go::$thu::click (on)\"><p class=\"t k1td641f\">Thu</p><p class=\"t k2omlrp\">29</p></button><div class=\"k1m1k0v2\"><p class=\"t k1v84pkx\">Fri</p><p class=\"t ktad9ae\">30</p></div><div class=\"k1m1k0v2\"><p class=\"t k1v84pkx\">Sat</p><p class=\"t ktad9ae\">31</p></div><div class=\"k1m1k0v2\"><p class=\"t k1v84pkx\">Sun</p><p class=\"t ktad9ae\">1</p></div></div><div class=\"kk2h2s4\"><p class=\"t k15lb4cl\" data-t=\"119:82\">Wednesday, October 28</p><p class=\"t kowbzb4\">STUDY BLOCKS</p></div><div class=\"kh5g7eh\"><p class=\"t kvdx0al\" data-t=\"119:83\">3 of 4 h planned</p><p class=\"t k9r96xk\" data-t=\"119:84\">Study blocks are based on Kanban estimates.</p></div><div class=\"kra4c65\" data-v=\"200:108\" data-name=\"Project Draft block (pending only)\"><div class=\"k1rhukee\" data-v=\"119:80\" data-name=\"Project Draft\"><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">Project Draft</p><p class=\"t kaae39n\" data-t=\"119:85\">1:00–3:00 PM · 2 h</p></div></div></div><div class=\"k1wi0h3g\" data-v=\"119:87\" data-name=\"Reading notes\"><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">Reading notes</p><p class=\"t kaae39n\" data-t=\"119:86\">3:00–4:00 PM · 1 h</p></div></div><div class=\"k1wi0h3g\" data-v=\"119:81\" data-name=\"Sketch review\"><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">Sketch review</p><p class=\"t kaae39n\">2:00–3:00 PM · 1 h</p></div></div><button class=\"kh05rp5\" data-tap=\"116:460\" data-name=\"go::board::click\"><p class=\"t k1qv5ob8\">Adjust in Kanban</p></button></div><div class=\"kqrrz20\"><button class=\"k1wqfkeo\" data-tap=\"116:463\" data-name=\"go::home::click\"><i class=\"ic ks8061e\" data-svg=\"vfluvln\"></i><p class=\"t kp8rz43\">Home</p></button><button class=\"kq072zb\" data-tap=\"116:467\" data-name=\"go::board::click\"><i class=\"ic ks8061e\" data-svg=\"vrzao7d\"></i><p class=\"t k1du07u8\">Plan</p></button><button class=\"k1wqfkeo\" data-tap=\"116:472\" data-name=\"go::import3::click\"><i class=\"ic ks8061e\" data-svg=\"v1oxfhub\"></i><p class=\"t kp8rz43\">Add</p></button><button class=\"k1wqfkeo\" data-tap=\"116:477\" data-name=\"go::settings::click\"><i class=\"ic ks8061e\" data-svg=\"v1rdpg41\"></i><p class=\"t kp8rz43\">Settings</p></button></div></div>"
+},
+"Project Draft": {
+"id": "116:482",
+"html": "<div class=\"krt45jt\"><div class=\"k1eo1ck6\"><div class=\"k5u3xev\"><p class=\"t k1lbakzk\">9:41</p><p class=\"t kv3e4sh\">▮▮▮ • ▰</p></div><div class=\"k1kdrogi\"><i class=\"ic k9nk5si\" data-svg=\"voan9a5\"></i><p class=\"t ku2075j\">STUDY AGENT</p></div><p class=\"t km6xaja\">Project Draft</p><p class=\"t k1xp5coy\">Task details</p></div><div class=\"k66c9q3\"><div class=\"k149kqdk\"><p class=\"t k6yu0cs\">ISTE 120</p><p class=\"t k1crf6qz\">Due Friday, October 30</p></div><div class=\"kk2h2s4\"><p class=\"t k15lb4cl\">Estimate and status</p></div><div class=\"k1wi0h3g\"><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">Study estimate</p><p class=\"t kaae39n\" data-t=\"119:75\">2 hours</p></div></div><div class=\"k1peobm2\"><button class=\"khj3qpv\" data-tap=\"116:504\" data-name=\"go::$draft2::click\"><p class=\"t knxc6jp\">2 hours</p></button><button class=\"khj3qpv\" data-tap=\"116:506\" data-name=\"go::$draft4::click\"><p class=\"t knxc6jp\">4 hours</p></button></div><button class=\"kh05rp5\" data-v=\"119:76\" data-tap=\"116:508\" data-name=\"go::$move::click\"><p class=\"t k1qv5ob8\">Move to In progress</p></button><button class=\"kh05rp5\" data-v=\"200:107\" data-tap=\"200:148\" data-name=\"go::$reopen::click\"><p class=\"t k1qv5ob8\">Reopen task</p></button><button class=\"kh05rp5\" data-v=\"119:77\" data-tap=\"200:146\" data-name=\"go::$markDone::click\"><p class=\"t k1qv5ob8\">Mark as done</p></button><button class=\"k13o3wqa\" data-tap=\"116:510\" data-name=\"go::board::click\"><p class=\"t k12377if\">Back to Kanban</p></button></div><div class=\"kqrrz20\"><button class=\"k1wqfkeo\" data-tap=\"116:513\" data-name=\"go::home::click\"><i class=\"ic ks8061e\" data-svg=\"vfluvln\"></i><p class=\"t kp8rz43\">Home</p></button><button class=\"kq072zb\" data-tap=\"116:517\" data-name=\"go::board::click\"><i class=\"ic ks8061e\" data-svg=\"vrzao7d\"></i><p class=\"t k1du07u8\">Plan</p></button><button class=\"k1wqfkeo\" data-tap=\"116:522\" data-name=\"go::import3::click\"><i class=\"ic ks8061e\" data-svg=\"voqcxtg\"></i><p class=\"t kp8rz43\">Add</p></button><button class=\"k1wqfkeo\" data-tap=\"116:527\" data-name=\"go::settings::click\"><i class=\"ic ks8061e\" data-svg=\"v14cvh69\"></i><p class=\"t kp8rz43\">Settings</p></button></div></div>"
+},
+"Reading notes": {
+"id": "116:532",
+"html": "<div class=\"krt45jt\"><div class=\"k1eo1ck6\"><div class=\"k5u3xev\"><p class=\"t k1lbakzk\">9:41</p><p class=\"t kv3e4sh\">▮▮▮ • ▰</p></div><div class=\"k1kdrogi\"><i class=\"ic k9nk5si\" data-svg=\"v11bxj7h\"></i><p class=\"t ku2075j\">STUDY AGENT</p></div><p class=\"t km6xaja\">Reading notes</p><p class=\"t k1xp5coy\">Task details</p></div><div class=\"k66c9q3\"><div class=\"kh5g7eh\"><p class=\"t kzo1jb1\">MATH 101</p><p class=\"t k1dodzru\">1-hour study block</p></div><div class=\"k1wi0h3g\"><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">Scheduled day</p><p class=\"t kaae39n\" data-t=\"119:78\">Wednesday, October 28</p></div></div><button class=\"kh05rp5\" data-tap=\"116:551\" data-name=\"go::$shift::click\"><p class=\"t k1qv5ob8\">Move to Thursday</p></button><button class=\"k13o3wqa\" data-tap=\"116:553\" data-name=\"go::board::click\"><p class=\"t k12377if\">Back to Kanban</p></button></div><div class=\"kqrrz20\"><button class=\"k1wqfkeo\" data-tap=\"116:556\" data-name=\"go::home::click\"><i class=\"ic ks8061e\" data-svg=\"vfluvln\"></i><p class=\"t kp8rz43\">Home</p></button><button class=\"kq072zb\" data-tap=\"116:560\" data-name=\"go::board::click\"><i class=\"ic ks8061e\" data-svg=\"vrzao7d\"></i><p class=\"t k1du07u8\">Plan</p></button><button class=\"k1wqfkeo\" data-tap=\"116:565\" data-name=\"go::import3::click\"><i class=\"ic ks8061e\" data-svg=\"voqcxtg\"></i><p class=\"t kp8rz43\">Add</p></button><button class=\"k1wqfkeo\" data-tap=\"116:570\" data-name=\"go::settings::click\"><i class=\"ic ks8061e\" data-svg=\"v14cvh69\"></i><p class=\"t kp8rz43\">Settings</p></button></div></div>"
+}
+},
+"css": {
+"k1lbakzk": "flex-shrink:0;font-size:13px;font-weight:600;color:var(--c-ink);white-space:pre;",
+"kv3e4sh": "flex-shrink:0;font-size:12px;font-weight:600;color:var(--c-ink);white-space:pre;",
+"k5u3xev": "flex-shrink:0;width:362px;height:27px;position:relative;display:flex;flex-direction:row;justify-content:space-between;align-items:center;overflow:hidden;",
+"k9nk5si": "flex-shrink:0;width:25px;height:25px;",
+"ku2075j": "flex-shrink:0;font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--c-indigoInk);white-space:pre;",
+"k1kdrogi": "flex-shrink:0;position:relative;display:flex;flex-direction:row;gap:8px;justify-content:flex-start;align-items:center;overflow:hidden;",
+"km6xaja": "flex-shrink:0;width:362px;font-size:29px;font-weight:700;letter-spacing:-0.7px;color:var(--c-ink);white-space:pre-wrap;",
+"k1xp5coy": "flex-shrink:0;width:362px;font-size:12px;font-weight:500;color:var(--c-muted);white-space:pre-wrap;",
+"k1eo1ck6": "flex-shrink:0;width:402px;position:relative;display:flex;flex-direction:column;gap:6px;padding:9px 20px 7px 20px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"k1qv5ob8": "flex-shrink:0;font-size:14px;font-weight:600;color:var(--c-onAction);white-space:pre;",
+"knmfd5r": "flex-shrink:0;width:177px;height:48px;background:var(--c-action);border-radius:12px;position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;",
+"knxc6jp": "flex-shrink:0;font-size:14px;font-weight:600;color:var(--c-indigoInk);white-space:pre;",
+"khj3qpv": "flex-shrink:0;width:177px;height:48px;background:var(--c-indigo);border-radius:12px;position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;",
+"k1peobm2": "flex-shrink:0;width:362px;position:relative;display:flex;flex-direction:row;gap:8px;justify-content:flex-start;align-items:center;overflow:hidden;",
+"k15lb4cl": "flex-shrink:0;font-size:16px;font-weight:600;color:var(--c-ink);white-space:pre;",
+"kowbzb4": "flex-shrink:0;font-size:11px;font-weight:500;color:var(--c-muted);white-space:pre;",
+"kk2h2s4": "flex-shrink:0;width:362px;position:relative;display:flex;flex-direction:row;justify-content:space-between;align-items:center;overflow:hidden;",
+"kdycode": "flex-shrink:0;width:104px;font-size:11px;font-weight:700;color:var(--c-indigoInk);white-space:pre-wrap;",
+"kz1x0p2": "flex-shrink:0;width:116px;height:31px;background:var(--c-indigo);border-radius:8px;position:relative;display:flex;flex-direction:row;gap:8px;padding:0px 0px 0px 6px;justify-content:flex-start;align-items:center;overflow:hidden;",
+"kc4djwe": "flex-shrink:0;width:90px;font-size:12px;font-weight:600;color:var(--c-ink);white-space:pre-wrap;",
+"k1fkyahd": "flex-shrink:0;font-size:10px;font-weight:600;color:var(--c-action);white-space:pre;",
+"k9vdee5": "flex-shrink:0;width:90px;font-size:10px;font-weight:600;color:var(--c-muted);white-space:pre-wrap;",
+"kpzrykz": "position:absolute;left:8px;top:80px;width:14px;height:14px;",
+"k1w8ulhn": "position:absolute;left:88px;top:80px;width:14px;height:14px;",
+"k683kns": "flex-shrink:0;width:110px;height:102px;background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);border-radius:12px;position:relative;display:flex;flex-direction:column;gap:6px;padding:10px 9px 10px 9px;justify-content:flex-start;align-items:flex-start;",
+"keyvzky": "flex-shrink:0;width:110px;height:48px;background:var(--c-indigo);border-radius:12px;position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;",
+"k1okx6s4": "flex-shrink:0;position:relative;display:flex;flex-direction:column;gap:3px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"kcu866e": "flex-shrink:0;width:116px;position:relative;display:flex;flex-direction:column;gap:8px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"kukksrx": "flex-shrink:0;width:104px;font-size:11px;font-weight:700;color:var(--c-violetInk);white-space:pre-wrap;",
+"k1cms6o9": "flex-shrink:0;width:116px;height:31px;background:var(--c-violet);border-radius:8px;position:relative;display:flex;flex-direction:row;gap:8px;padding:0px 0px 0px 6px;justify-content:flex-start;align-items:center;overflow:hidden;",
+"k1llsdgc": "flex-shrink:0;width:104px;font-size:11px;font-weight:700;color:var(--c-tealInk);white-space:pre-wrap;",
+"kx9zohk": "flex-shrink:0;width:116px;height:31px;background:var(--c-teal);border-radius:8px;position:relative;display:flex;flex-direction:row;gap:8px;padding:0px 0px 0px 6px;justify-content:flex-start;align-items:center;overflow:hidden;",
+"kxtyqqc": "flex-shrink:0;width:362px;position:relative;display:flex;flex-direction:row;gap:7px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"kywqihz": "flex-shrink:0;width:24px;font-size:16px;font-weight:600;color:var(--c-action);white-space:pre-wrap;",
+"kkrfnjg": "flex-shrink:0;width:278px;font-size:14px;font-weight:600;color:var(--c-ink);white-space:pre-wrap;",
+"kaae39n": "flex-shrink:0;width:278px;font-size:11px;font-weight:500;color:var(--c-muted);white-space:pre-wrap;",
+"k1wi0h3g": "flex-shrink:0;width:362px;height:54px;background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);border-radius:12px;position:relative;display:flex;flex-direction:row;gap:5px;padding:0px 8px 0px 11px;justify-content:flex-start;align-items:center;overflow:hidden;",
+"k1eb9lwl": "flex-shrink:0;width:362px;height:48px;background:var(--c-indigo);border-radius:12px;position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;",
+"k66c9q3": "flex-shrink:0;width:402px;height:666px;position:relative;display:flex;flex-direction:column;gap:9px;padding:4px 20px 8px 20px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"ks8061e": "flex-shrink:0;width:22px;height:22px;",
+"kp8rz43": "flex-shrink:0;font-size:11px;font-weight:600;color:var(--c-muted);white-space:pre;",
+"k1wqfkeo": "flex-shrink:0;width:91px;height:54px;border-radius:12px;position:relative;display:flex;flex-direction:column;gap:4px;justify-content:center;align-items:center;overflow:hidden;",
+"k1du07u8": "flex-shrink:0;font-size:11px;font-weight:600;color:var(--c-action);white-space:pre;",
+"kq072zb": "flex-shrink:0;width:91px;height:54px;background:var(--c-indigo);border-radius:12px;position:relative;display:flex;flex-direction:column;gap:4px;justify-content:center;align-items:center;overflow:hidden;",
+"kqrrz20": "flex-shrink:0;width:402px;height:73px;background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);position:relative;display:flex;flex-direction:row;padding:0px 19px 0px 19px;justify-content:center;align-items:center;overflow:hidden;",
+"krt45jt": "width:402px;height:874px;background:var(--c-canvas);border-radius:24px;position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"k1v84pkx": "flex-shrink:0;font-size:10px;font-weight:500;color:var(--c-muted);white-space:pre;",
+"ktad9ae": "flex-shrink:0;font-size:14px;font-weight:700;color:var(--c-ink);white-space:pre;",
+"k1m1k0v2": "flex-shrink:0;width:46px;height:52px;background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);border-radius:10px;position:relative;display:flex;flex-direction:column;gap:3px;justify-content:center;align-items:center;overflow:hidden;",
+"k1td641f": "flex-shrink:0;font-size:10px;font-weight:500;color:var(--c-onAction);white-space:pre;",
+"k2omlrp": "flex-shrink:0;font-size:14px;font-weight:700;color:var(--c-onAction);white-space:pre;",
+"k1r56xjp": "flex-shrink:0;width:46px;height:52px;background:var(--c-action);box-shadow:inset 0 0 0 1px var(--c-line);border-radius:10px;position:relative;display:flex;flex-direction:column;gap:3px;justify-content:center;align-items:center;overflow:hidden;",
+"kb26lxg": "flex-shrink:0;width:362px;position:relative;display:flex;flex-direction:row;gap:6px;justify-content:flex-start;align-items:center;overflow:hidden;",
+"kvdx0al": "flex-shrink:0;width:330px;font-size:14px;font-weight:600;color:var(--c-tealInk);white-space:pre-wrap;",
+"k9r96xk": "flex-shrink:0;width:330px;font-size:12px;font-weight:500;color:var(--c-tealInk);white-space:pre-wrap;",
+"kh5g7eh": "flex-shrink:0;width:362px;background:var(--c-teal);border-radius:16px;position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 14px 14px 14px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"k1rhukee": "flex-shrink:0;align-self:stretch;height:54px;background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);border-radius:12px;position:relative;display:flex;flex-direction:row;gap:5px;padding:0px 8px 0px 11px;justify-content:flex-start;align-items:center;overflow:hidden;",
+"kra4c65": "flex-shrink:0;align-self:stretch;position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;",
+"kh05rp5": "flex-shrink:0;width:362px;height:48px;background:var(--c-action);border-radius:12px;position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;",
+"k6yu0cs": "flex-shrink:0;width:332px;font-size:16px;font-weight:600;color:var(--c-violetInk);white-space:pre-wrap;",
+"k1crf6qz": "flex-shrink:0;width:332px;font-size:13px;font-weight:400;color:var(--c-violetInk);white-space:pre-wrap;",
+"k149kqdk": "flex-shrink:0;width:362px;background:var(--c-violet);border-radius:16px;position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 14px 14px 14px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"k12377if": "flex-shrink:0;font-size:14px;font-weight:600;color:var(--c-ink);white-space:pre;",
+"k13o3wqa": "flex-shrink:0;width:362px;height:48px;background:var(--c-surface);border-radius:12px;position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;",
+"kzo1jb1": "flex-shrink:0;width:332px;font-size:16px;font-weight:600;color:var(--c-tealInk);white-space:pre-wrap;",
+"k1dodzru": "flex-shrink:0;width:332px;font-size:13px;font-weight:400;color:var(--c-tealInk);white-space:pre-wrap;"
+},
+"svgRef": {
+"vfvz2ot": "121:109",
+"vy6tuif": "I116:344;150:91",
+"vyck49k": "I116:344;150:98",
+"vxu2qfs": "I116:350;150:98",
+"vc4o7ew": "I175:110;150:91",
+"vc4o7ep": "I175:110;150:98",
+"vfsg4uh": "I200:132;150:91",
+"vfsg4u8": "I200:132;150:98",
+"v1skrrvb": "I116:364;150:91",
+"vdrrdsr": "I116:364;150:98",
+"vfluvln": "116:385",
+"vrzao7d": "116:389",
+"v1a3288g": "116:394",
+"v17e0soh": "116:399",
+"v1aq8bp9": "121:113",
+"v1oxfhub": "116:473",
+"v1rdpg41": "116:478",
+"voan9a5": "121:117",
+"voqcxtg": "116:523",
+"v14cvh69": "116:528",
+"v11bxj7h": "121:121"
+},
+"reactions": {
+"116:334": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:80",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:81",
+"e": {
+"k": false
+}
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:89"
+},
+{
+"k": true
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": true
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:82",
+"e": {
+"k": "Wednesday, October 28"
+}
+},
+{
+"s": "119:83",
+"e": {
+"k": "4 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "The reading block now fits on Thursday."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:85",
+"e": {
+"k": "1:00–5:00 PM · 4 h"
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "5:00–6:00 PM · 1 h"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:89"
+},
+{
+"k": true
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": false
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:82",
+"e": {
+"k": "Wednesday, October 28"
+}
+},
+{
+"s": "119:83",
+"e": {
+"k": "5 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Over capacity. Move a study block in Kanban."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:85",
+"e": {
+"k": "1:00–5:00 PM · 4 h"
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "5:00–6:00 PM · 1 h"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:89"
+},
+{
+"k": false
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": true
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:82",
+"e": {
+"k": "Wednesday, October 28"
+}
+},
+{
+"s": "119:83",
+"e": {
+"k": "2 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Reading notes moved to Thursday."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:85",
+"e": {
+"k": "1:00–3:00 PM · 2 h"
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "3:00–4:00 PM · 1 h"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:89"
+},
+{
+"k": false
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": false
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:82",
+"e": {
+"k": "Wednesday, October 28"
+}
+},
+{
+"s": "119:83",
+"e": {
+"k": "3 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Study blocks are based on Kanban estimates."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:85",
+"e": {
+"k": "1:00–3:00 PM · 2 h"
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "3:00–4:00 PM · 1 h"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "200:107"
+},
+{
+"k": true
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": false
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:83",
+"e": {
+"k": "1 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Project Draft is done. Only reading notes left."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "1:00–2:00 PM · 1 h"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "200:107"
+},
+{
+"k": true
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": true
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:83",
+"e": {
+"k": "0 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Project Draft is done. Wednesday is free."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": false
+}
+}
+]
+}
+]
+},
+{
+"go": "Timetable",
+"nav": "NAVIGATE",
+"tr": null
+}
+]
+}
+],
+"116:344": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Project Draft",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:348": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:76",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:77",
+"e": {
+"k": true
+}
+}
+]
+}
+],
+"116:350": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Reading notes",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"175:110": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Project Draft",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"200:132": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Project Draft",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:381": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add manual task",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:384": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:393": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:398": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Settings",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:416": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:427": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:80",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:81",
+"e": {
+"k": false
+}
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:89"
+},
+{
+"k": true
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": true
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:82",
+"e": {
+"k": "Wednesday, October 28"
+}
+},
+{
+"s": "119:83",
+"e": {
+"k": "4 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "The reading block now fits on Thursday."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:85",
+"e": {
+"k": "1:00–5:00 PM · 4 h"
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "5:00–6:00 PM · 1 h"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:89"
+},
+{
+"k": true
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": false
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:82",
+"e": {
+"k": "Wednesday, October 28"
+}
+},
+{
+"s": "119:83",
+"e": {
+"k": "5 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Over capacity. Move a study block in Kanban."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:85",
+"e": {
+"k": "1:00–5:00 PM · 4 h"
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "5:00–6:00 PM · 1 h"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:89"
+},
+{
+"k": false
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": true
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:82",
+"e": {
+"k": "Wednesday, October 28"
+}
+},
+{
+"s": "119:83",
+"e": {
+"k": "2 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Reading notes moved to Thursday."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:85",
+"e": {
+"k": "1:00–3:00 PM · 2 h"
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "3:00–4:00 PM · 1 h"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:89"
+},
+{
+"k": false
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": false
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:82",
+"e": {
+"k": "Wednesday, October 28"
+}
+},
+{
+"s": "119:83",
+"e": {
+"k": "3 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Study blocks are based on Kanban estimates."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:85",
+"e": {
+"k": "1:00–3:00 PM · 2 h"
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "3:00–4:00 PM · 1 h"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "200:107"
+},
+{
+"k": true
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": false
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:83",
+"e": {
+"k": "1 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Project Draft is done. Only reading notes left."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "1:00–2:00 PM · 1 h"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "200:107"
+},
+{
+"k": true
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": true
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:83",
+"e": {
+"k": "0 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Project Draft is done. Wednesday is free."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": false
+}
+}
+]
+}
+]
+}
+]
+}
+],
+"188:116": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:80",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:81",
+"e": {
+"k": false
+}
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:89"
+},
+{
+"k": true
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": true
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:82",
+"e": {
+"k": "Wednesday, October 28"
+}
+},
+{
+"s": "119:83",
+"e": {
+"k": "4 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "The reading block now fits on Thursday."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:85",
+"e": {
+"k": "1:00–5:00 PM · 4 h"
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "5:00–6:00 PM · 1 h"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:89"
+},
+{
+"k": true
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": false
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:82",
+"e": {
+"k": "Wednesday, October 28"
+}
+},
+{
+"s": "119:83",
+"e": {
+"k": "5 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Over capacity. Move a study block in Kanban."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:85",
+"e": {
+"k": "1:00–5:00 PM · 4 h"
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "5:00–6:00 PM · 1 h"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:89"
+},
+{
+"k": false
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": true
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:82",
+"e": {
+"k": "Wednesday, October 28"
+}
+},
+{
+"s": "119:83",
+"e": {
+"k": "2 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Reading notes moved to Thursday."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:85",
+"e": {
+"k": "1:00–3:00 PM · 2 h"
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "3:00–4:00 PM · 1 h"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:89"
+},
+{
+"k": false
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": false
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:82",
+"e": {
+"k": "Wednesday, October 28"
+}
+},
+{
+"s": "119:83",
+"e": {
+"k": "3 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Study blocks are based on Kanban estimates."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:85",
+"e": {
+"k": "1:00–3:00 PM · 2 h"
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "3:00–4:00 PM · 1 h"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "200:107"
+},
+{
+"k": true
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": false
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:83",
+"e": {
+"k": "1 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Project Draft is done. Only reading notes left."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "1:00–2:00 PM · 1 h"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "200:107"
+},
+{
+"k": true
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": true
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:83",
+"e": {
+"k": "0 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Project Draft is done. Wednesday is free."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": false
+}
+}
+]
+}
+]
+}
+]
+}
+],
+"116:430": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:80",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:81",
+"e": {
+"k": true
+}
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": true
+}
+]
+},
+"a": [
+{
+"s": "119:82",
+"e": {
+"k": "Thursday, October 29"
+}
+},
+{
+"s": "119:83",
+"e": {
+"k": "2 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Reading notes moved here from Wednesday."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "3:00–4:00 PM · 1 h"
+}
+}
+]
+},
+{
+"c": null,
+"a": [
+{
+"s": "119:82",
+"e": {
+"k": "Thursday, October 29"
+}
+},
+{
+"s": "119:83",
+"e": {
+"k": "1 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Study blocks are based on Kanban estimates."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": false
+}
+}
+]
+}
+]
+}
+]
+}
+],
+"188:119": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:80",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:81",
+"e": {
+"k": true
+}
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:88"
+},
+{
+"k": true
+}
+]
+},
+"a": [
+{
+"s": "119:82",
+"e": {
+"k": "Thursday, October 29"
+}
+},
+{
+"s": "119:83",
+"e": {
+"k": "2 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Reading notes moved here from Wednesday."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:86",
+"e": {
+"k": "3:00–4:00 PM · 1 h"
+}
+}
+]
+},
+{
+"c": null,
+"a": [
+{
+"s": "119:82",
+"e": {
+"k": "Thursday, October 29"
+}
+},
+{
+"s": "119:83",
+"e": {
+"k": "1 of 4 h planned"
+}
+},
+{
+"s": "119:84",
+"e": {
+"k": "Study blocks are based on Kanban estimates."
+}
+},
+{
+"s": "119:87",
+"e": {
+"k": false
+}
+}
+]
+}
+]
+}
+]
+}
+],
+"116:460": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:463": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:467": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:472": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:477": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Settings",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:504": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:75",
+"e": {
+"k": "2 hours"
+}
+},
+{
+"s": "119:74",
+"e": {
+"k": "Fri Oct 30 · 2 h"
+}
+},
+{
+"s": "119:89",
+"e": {
+"k": false
+}
+}
+]
+}
+],
+"116:506": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:75",
+"e": {
+"k": "4 hours"
+}
+},
+{
+"s": "119:74",
+"e": {
+"k": "Fri Oct 30 · 4 h"
+}
+},
+{
+"s": "119:89",
+"e": {
+"k": true
+}
+}
+]
+}
+],
+"116:508": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:76",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:77",
+"e": {
+"k": true
+}
+},
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"200:148": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:76",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:77",
+"e": {
+"k": true
+}
+},
+{
+"s": "200:107",
+"e": {
+"k": false
+}
+},
+{
+"s": "200:108",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:73",
+"e": {
+"k": "40%"
+}
+},
+{
+"s": "200:109",
+"e": {
+"k": 48
+}
+},
+{
+"s": "200:110",
+"e": {
+"k": "#d99a1e"
+}
+},
+{
+"s": "200:111",
+"e": {
+"k": true
+}
+},
+{
+"s": "200:112",
+"e": {
+"k": false
+}
+},
+{
+"s": "200:150",
+"e": {
+"k": false
+}
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:68"
+},
+{
+"k": "74%"
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "200:150"
+},
+{
+"k": false
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:68",
+"e": {
+"k": "66%"
+}
+},
+{
+"s": "200:150",
+"e": {
+"k": true
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:68"
+},
+{
+"k": "69%"
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "200:150"
+},
+{
+"k": false
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:68",
+"e": {
+"k": "64%"
+}
+},
+{
+"s": "200:150",
+"e": {
+"k": true
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:68"
+},
+{
+"k": "68%"
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "200:150"
+},
+{
+"k": false
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:68",
+"e": {
+"k": "60%"
+}
+},
+{
+"s": "200:150",
+"e": {
+"k": true
+}
+}
+]
+}
+]
+},
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": null
+}
+]
+}
+],
+"200:146": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:76",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:77",
+"e": {
+"k": false
+}
+},
+{
+"s": "200:107",
+"e": {
+"k": true
+}
+},
+{
+"s": "200:108",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:73",
+"e": {
+"k": "70%"
+}
+},
+{
+"s": "200:109",
+"e": {
+"k": 84
+}
+},
+{
+"s": "200:110",
+"e": {
+"k": "#2f8f5b"
+}
+},
+{
+"s": "200:111",
+"e": {
+"k": false
+}
+},
+{
+"s": "200:112",
+"e": {
+"k": true
+}
+},
+{
+"s": "200:150",
+"e": {
+"k": false
+}
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:68"
+},
+{
+"k": "66%"
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "200:150"
+},
+{
+"k": false
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:68",
+"e": {
+"k": "74%"
+}
+},
+{
+"s": "200:150",
+"e": {
+"k": true
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:68"
+},
+{
+"k": "64%"
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "200:150"
+},
+{
+"k": false
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:68",
+"e": {
+"k": "69%"
+}
+},
+{
+"s": "200:150",
+"e": {
+"k": true
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "AND",
+"a": [
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "119:68"
+},
+{
+"k": "60%"
+}
+]
+},
+{
+"f": "EQUALS",
+"a": [
+{
+"v": "200:150"
+},
+{
+"k": false
+}
+]
+}
+]
+},
+"a": [
+{
+"s": "119:68",
+"e": {
+"k": "68%"
+}
+},
+{
+"s": "200:150",
+"e": {
+"k": true
+}
+}
+]
+}
+]
+},
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": null
+}
+]
+}
+],
+"116:510": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:513": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:517": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:522": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:527": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Settings",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:551": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:78",
+"e": {
+"k": "Thursday, October 29"
+}
+},
+{
+"s": "119:79",
+"e": {
+"k": "Thu · 1 h"
+}
+},
+{
+"s": "119:88",
+"e": {
+"k": true
+}
+},
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:553": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:556": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:560": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:565": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:570": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Settings",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+]
+},
+"fails": [
+"svg I175:110;150:91 icon/drag-handle: Failed to export node. This node may not have any visible layers.",
+"svg I175:110;150:98 icon/pencil: Failed to export node. This node may not have any visible layers.",
+"svg I200:132;150:91 icon/drag-handle: Failed to export node. This node may not have any visible layers.",
+"svg I200:132;150:98 icon/pencil: Failed to export node. This node may not have any visible layers."
+]
+}

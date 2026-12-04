@@ -1,0 +1,210 @@
+/* Study Agent web prototype runtime.
+ *
+ * Every screen, binding and tap rule comes from the Figma Hi-fi v2 page (js/data.js).
+ * This file is a small interpreter for those rules, so the web version behaves
+ * exactly like the Figma prototype:
+ *   data-v="<var>"   layer visible when the variable is true
+ *   data-t="<var>"   text shows the variable's value
+ *   data-w="<var>"   width in px from the variable
+ *   data-bg="<var>"  background colour from the variable
+ *   data-tap="<id>"  run the Figma reactions for that node on click
+ * State is keyed by Figma variable ID (some names exist twice in different collections).
+ */
+(function () {
+  'use strict';
+  const D = window.SA_DATA;
+  const FLOWS = [
+    { n: 1, name: 'Confirm deadlines', start: 'Dashboard' },
+    { n: 2, name: 'Capture a task', start: 'Add manual task' },
+    { n: 3, name: 'Replan the week', start: 'Course details' },
+    { n: 4, name: 'Review an email change', start: 'Settings' },
+    { n: 5, name: 'First-run setup', start: 'First-run dashboard' },
+  ];
+  const DISSOLVE_MS = 160;
+
+  let state = {};
+  let current = null; // screen name
+  let screenEl = null;
+
+  const stage = document.getElementById('stage');
+  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const bySlug = {};
+  Object.keys(D.screens).forEach((n) => { bySlug[slug(n)] = n; });
+
+  /* ---------- expressions + actions (Figma semantics) ---------- */
+  function ev(e) {
+    if (e == null) return null;
+    if ('v' in e) return state[e.v];
+    if ('k' in e) return e.k;
+    const a = e.a.map(ev);
+    switch (e.f) {
+      case 'EQUALS': return JSON.stringify(a[0]) === JSON.stringify(a[1]);
+      case 'NOT_EQUAL': return JSON.stringify(a[0]) !== JSON.stringify(a[1]);
+      case 'AND': return a.every(Boolean);
+      case 'OR': return a.some(Boolean);
+      case 'NOT': return !a[0];
+      case 'ADDITION': return a[0] + a[1];
+      case 'SUBTRACTION': return a[0] - a[1];
+      case 'GREATER_THAN': return a[0] > a[1];
+      case 'LESS_THAN': return a[0] < a[1];
+      default: console.warn('Unknown expression', e.f); return null;
+    }
+  }
+
+  // Runs actions in order; later conditions see earlier SETs (as in Figma).
+  // Returns the navigation request, if any.
+  function run(actions, nav) {
+    for (const a of actions) {
+      if ('s' in a) state[a.s] = ev(a.e);
+      else if ('go' in a) nav.to = a.go, nav.tr = a.tr;
+      else if ('if' in a) {
+        for (const b of a.if) if (b.c == null || ev(b.c)) { run(b.a, nav); break; }
+      } else if ('mode' in a) setTheme(a.mode === 'Dark');
+      else if ('back' in a) nav.back = true;
+    }
+    return nav;
+  }
+
+  function setTheme(dark) {
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  }
+
+  /* ---------- rendering ---------- */
+  function hydrateIcons(root) {
+    root.querySelectorAll('[data-svg]').forEach((el) => { el.innerHTML = D.svgs[el.dataset.svg] || ''; });
+  }
+
+  function applyBindings(root) {
+    root.querySelectorAll('[data-v]').forEach((el) => el.classList.toggle('is-hidden', !state[el.dataset.v]));
+    root.querySelectorAll('[data-t]').forEach((el) => {
+      const target = el.firstElementChild && el.firstElementChild.tagName === 'SPAN' && el.children.length === 1 ? el.firstElementChild : el;
+      const val = String(state[el.dataset.t]);
+      if (target.textContent !== val) target.textContent = val;
+    });
+    root.querySelectorAll('[data-w]').forEach((el) => { el.style.width = state[el.dataset.w] + 'px'; });
+    root.querySelectorAll('[data-bg]').forEach((el) => { el.style.background = state[el.dataset.bg]; });
+    // Accessible names for tap targets that are icons only
+    root.querySelectorAll('[data-tap]').forEach((el) => {
+      if (!el.textContent.trim() && !el.getAttribute('aria-label')) el.setAttribute('aria-label', 'Edit');
+    });
+  }
+
+  function buildScreen(name) {
+    const wrap = document.createElement('div');
+    wrap.className = 'screen';
+    wrap.innerHTML = D.screens[name];
+    const root = wrap.firstElementChild;
+    root.setAttribute('aria-label', name);
+    root.querySelectorAll('i[data-tap]').forEach((el) => { el.setAttribute('role', 'button'); el.tabIndex = 0; });
+    root.querySelectorAll('button').forEach((b) => { b.type = 'button'; });
+    hydrateIcons(wrap);
+    applyBindings(wrap);
+    return wrap;
+  }
+
+  function show(name, transition) {
+    const next = buildScreen(name);
+    const prev = screenEl;
+    stage.appendChild(next);
+    screenEl = next;
+    current = name;
+    document.title = name + ' · Study Agent prototype';
+    history.replaceState(null, '', '#/' + slug(name));
+    markFlow();
+    if (prev) {
+      const dissolve = transition && transition.startsWith('DISSOLVE');
+      if (dissolve && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        next.style.opacity = '0';
+        next.getBoundingClientRect();
+        next.style.transition = `opacity ${DISSOLVE_MS}ms ease-out`;
+        next.style.opacity = '1';
+        setTimeout(() => prev.remove(), DISSOLVE_MS + 20);
+      } else prev.remove();
+    }
+    // Move focus into the new screen for keyboard and screen-reader users
+    const h = next.querySelector('[data-tap]');
+    if (document.activeElement && document.activeElement.closest('.screen')) (h || next).focus({ preventScroll: true });
+  }
+
+  function tap(id) {
+    const rs = D.reactions[id];
+    if (!rs) return;
+    const nav = {};
+    for (const r of rs) if (r.tr === 'ON_CLICK') run(r.a, nav);
+    if (nav.to) show(nav.to, nav.tr);
+    else applyBindings(screenEl);
+  }
+
+  function restart(startName) {
+    state = Object.assign({}, D.defaults);
+    setTheme(false);
+    show(startName, null);
+  }
+
+  /* ---------- input ---------- */
+  stage.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-tap]');
+    if (t && stage.contains(t)) { e.stopPropagation(); tap(t.dataset.tap); return; }
+    // Like Figma: clicking a non-interactive spot flashes the hotspots
+    if (screenEl) {
+      screenEl.classList.remove('hint');
+      void screenEl.offsetWidth;
+      screenEl.classList.add('hint');
+    }
+  });
+  stage.addEventListener('keydown', (e) => {
+    const t = e.target.closest('i[data-tap]');
+    if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(t.dataset.tap); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'r' || e.key === 'R') && !e.metaKey && !e.ctrlKey && !e.altKey && !/INPUT|TEXTAREA/.test(e.target.tagName)) restart(flowStartFor(current));
+  });
+
+  /* ---------- flow panel ---------- */
+  let activeFlow = 1;
+  const flowList = document.getElementById('flows');
+  FLOWS.forEach((f) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'flow';
+    b.dataset.flow = f.n;
+    b.innerHTML = `<span class="flow-n">${f.n}</span><span class="flow-t"><strong>${f.name}</strong><small>Starts on ${f.start}</small></span>`;
+    b.addEventListener('click', () => { activeFlow = f.n; restart(f.start); });
+    li.appendChild(b);
+    flowList.appendChild(li);
+  });
+  function flowStartFor() { return (FLOWS.find((f) => f.n === activeFlow) || FLOWS[0]).start; }
+  function markFlow() {
+    flowList.querySelectorAll('.flow').forEach((b) => b.setAttribute('aria-current', String(+b.dataset.flow === activeFlow)));
+  }
+  document.getElementById('restart').addEventListener('click', () => restart(flowStartFor()));
+
+  /* ---------- fit the 402×874 frame to the viewport ---------- */
+  const device = document.getElementById('device');
+  function fit() {
+    const narrow = window.innerWidth < 760;
+    const pad = narrow ? 0 : 48;
+    const availW = narrow ? window.innerWidth : document.getElementById('viewer').clientWidth - pad;
+    const availH = window.innerHeight - pad;
+    const s = Math.min(availW / 402, availH / 874, narrow ? 4 : 1.25);
+    device.style.setProperty('--scale', s.toFixed(4));
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', () => {
+    const n = bySlug[(location.hash || '').replace(/^#\/?/, '')];
+    if (n && n !== current) show(n, null);
+  });
+
+  /* ---------- boot ---------- */
+  state = Object.assign({}, D.defaults);
+  setTheme(false);
+  const fromHash = bySlug[(location.hash || '').replace(/^#\/?/, '')];
+  const flowFromHash = fromHash && FLOWS.find((f) => f.start === fromHash);
+  if (flowFromHash) activeFlow = flowFromHash.n;
+  fit();
+  show(fromHash || 'Dashboard', null);
+
+  // Exposed for automated tests only
+  window.__SA = { get state() { return state; }, get screen() { return current; }, restart, names: D.names };
+})();

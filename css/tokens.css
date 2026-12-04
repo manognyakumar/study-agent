@@ -1,0 +1,45 @@
+/* Study Agent · Color collection (Light / Dark modes), from Figma. */
+:root{
+  --c-canvas:#f6f3e9;
+  --c-surface:#fffefa;
+  --c-ink:#172233;
+  --c-muted:#4a5768;
+  --c-line:#ded9cf;
+  --c-action:#1648ce;
+  --c-onAction:#ffffff;
+  --c-navy:#1239ae;
+  --c-white:#ffffff;
+  --c-subwhite:#dbe7ff;
+  --c-violet:#ffded1;
+  --c-violetInk:#78391f;
+  --c-teal:#dceee7;
+  --c-tealInk:#1d5648;
+  --c-amber:#f9e8b8;
+  --c-amberInk:#634406;
+  --c-indigo:#e2eaff;
+  --c-indigoInk:#173978;
+  --c-danger:#fbe3e0;
+  --c-dangerInk:#8b3035;
+}
+[data-theme="dark"]{
+  --c-canvas:#141a24;
+  --c-surface:#202939;
+  --c-ink:#f5f2e8;
+  --c-muted:#bcc9df;
+  --c-line:#424e61;
+  --c-action:#91b3ff;
+  --c-onAction:#112343;
+  --c-navy:#172f78;
+  --c-white:#ffffff;
+  --c-subwhite:#dbe7ff;
+  --c-violet:#57352e;
+  --c-violetInk:#ffe1d5;
+  --c-teal:#21453b;
+  --c-tealInk:#c6f3dd;
+  --c-amber:#4d4128;
+  --c-amberInk:#f5db91;
+  --c-indigo:#2b4279;
+  --c-indigoInk:#dce7ff;
+  --c-danger:#582c33;
+  --c-dangerInk:#ffd1ce;
+}

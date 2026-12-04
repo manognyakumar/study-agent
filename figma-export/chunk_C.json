@@ -1,0 +1,1443 @@
+{
+"screens": {
+"Add deadlines": {
+"id": "116:576",
+"html": "<div class=\"krt45jt\"><div class=\"k1eo1ck6\"><div class=\"k5u3xev\"><p class=\"t k1lbakzk\">9:41</p><p class=\"t kv3e4sh\">▮▮▮ • ▰</p></div><div class=\"k1kdrogi\"><i class=\"ic k9nk5si\" data-svg=\"v5ihi1p\"></i><p class=\"t ku2075j\">STUDY AGENT</p></div><p class=\"t km6xaja\">Add deadlines</p><p class=\"t k1xp5coy\">Monday, October 26</p></div><div class=\"k66c9q3\"><div class=\"kh5g7eh\" data-v=\"119:110\" data-name=\"Deadlines added\"><p class=\"t kvdx0al\">Deadlines added</p><p class=\"t k9r96xk\">Your plan and Academic Health are updated.</p></div><button class=\"k1eb9lwl\" data-v=\"119:110\" data-tap=\"116:591\" data-name=\"go::$undo::click\"><p class=\"t knxc6jp\">Undo</p></button><div class=\"kk2h2s4\" data-v=\"119:111\" data-name=\"Detected for you\"><p class=\"t k15lb4cl\">Detected for you</p><p class=\"t kowbzb4\">REVIEW BEFORE ADDING</p></div><button class=\"k1wi0h3g\" data-v=\"119:111\" data-tap=\"116:596\" data-name=\"go::$imp0::click\"><p class=\"t kywqihz\" data-t=\"119:136\">☑</p><div class=\"k4chdvw\"><p class=\"t k1sf6xlw\" data-t=\"119:90\">Math Quiz</p><p class=\"t k2ujzk3\" data-t=\"119:91\">MATH 101 · Thu Oct 29</p></div><div class=\"k4l4zia\"><p class=\"t k1m9kr34\">myCourses</p></div><i class=\"ic ktuofde\" data-svg=\"vteh08d\" data-tap=\"150:81\"></i></button><button class=\"k1wi0h3g\" data-v=\"119:111\" data-tap=\"116:603\" data-name=\"go::$imp1::click\"><p class=\"t kywqihz\" data-t=\"119:139\">☑</p><div class=\"k4chdvw\"><p class=\"t k1sf6xlw\">HW3 Prototyping</p><p class=\"t k2ujzk3\">CIT 260 · Wed Oct 28</p></div><div class=\"k4l4zia\"><p class=\"t k1m9kr34\">myCourses</p></div><i class=\"ic ktuofde\" data-svg=\"v1rildn1\"></i></button><button class=\"k1wi0h3g\" data-v=\"119:111\" data-tap=\"116:610\" data-name=\"go::$imp2::click\"><p class=\"t kywqihz\" data-t=\"119:142\">☐</p><div class=\"k4chdvw\"><p class=\"t k1sf6xlw\">Project Draft</p><p class=\"t k2ujzk3\">ISTE 120 · Fri Oct 30</p></div><div class=\"k4l4zia\"><p class=\"t k1m9kr34\">Syllabus</p></div><i class=\"ic ktuofde\" data-svg=\"v1dp3x2l\"></i></button><div class=\"k1peobm2\" data-v=\"119:111\" data-name=\"Actions\"><button class=\"koud0t0\" data-tap=\"116:618\" data-name=\"go::editImport3::click\"><p class=\"t k12377if\">Edit details</p></button><button class=\"knmfd5r\" data-tap=\"116:620\" data-name=\"go::$confirmImport::click\"><p class=\"t k1qv5ob8\" data-t=\"119:113\">Confirm selected (2)</p></button></div><button class=\"k1eb9lwl\" data-tap=\"116:622\" data-name=\"go::capture::click\"><p class=\"t knxc6jp\">Add manual task</p></button></div><div class=\"kqrrz20\"><button class=\"k1wqfkeo\" data-tap=\"116:625\" data-name=\"go::home::click\"><i class=\"ic ks8061e\" data-svg=\"vfluvln\"></i><p class=\"t kp8rz43\">Home</p></button><button class=\"k1wqfkeo\" data-tap=\"116:629\" data-name=\"go::board::click\"><i class=\"ic ks8061e\" data-svg=\"vmmdx9q\"></i><p class=\"t kp8rz43\">Plan</p></button><div class=\"kq072zb\"><i class=\"ic ks8061e\" data-svg=\"v198cwv1\"></i><p class=\"t k1du07u8\">Add</p></div><button class=\"k1wqfkeo\" data-tap=\"116:639\" data-name=\"go::settings::click\"><i class=\"ic ks8061e\" data-svg=\"v17e0soh\"></i><p class=\"t kp8rz43\">Settings</p></button></div></div>"
+},
+"Edit detected task": {
+"id": "116:644",
+"html": "<div class=\"krt45jt\"><div class=\"k1eo1ck6\"><div class=\"k5u3xev\"><p class=\"t k1lbakzk\">9:41</p><p class=\"t kv3e4sh\">▮▮▮ • ▰</p></div><div class=\"k1kdrogi\"><i class=\"ic k9nk5si\" data-svg=\"vhg7x9\"></i><p class=\"t ku2075j\">STUDY AGENT</p></div><p class=\"t km6xaja\">Edit detected task</p><p class=\"t k1xp5coy\">Detected from myCourses</p></div><div class=\"k66c9q3\"><div class=\"kk2h2s4\"><p class=\"t k15lb4cl\" data-t=\"119:90\">Math Quiz</p><p class=\"t kowbzb4\">MATH 101</p></div><div class=\"k1wi0h3g\"><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">Title</p><p class=\"t kaae39n\" data-t=\"119:90\">Math Quiz</p></div></div><div class=\"k1wi0h3g\"><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">Due date</p><p class=\"t kaae39n\" data-t=\"119:92\">Thu Oct 29</p></div></div><button class=\"kh05rp5\" data-tap=\"116:667\" data-name=\"go::$mathTitle::click\"><p class=\"t k1qv5ob8\">Use title: Math Quiz review</p></button><button class=\"k1eb9lwl\" data-tap=\"116:669\" data-name=\"go::$mathDate::click\"><p class=\"t knxc6jp\">Use date: Fri Oct 30</p></button><button class=\"k13o3wqa\" data-tap=\"116:671\" data-name=\"go::import3::click\"><p class=\"t k12377if\">Back to Add</p></button></div><div class=\"kqrrz20\"><button class=\"k1wqfkeo\" data-tap=\"116:674\" data-name=\"go::home::click\"><i class=\"ic ks8061e\" data-svg=\"vfluvln\"></i><p class=\"t kp8rz43\">Home</p></button><button class=\"k1wqfkeo\" data-tap=\"116:678\" data-name=\"go::board::click\"><i class=\"ic ks8061e\" data-svg=\"vmmdx9q\"></i><p class=\"t kp8rz43\">Plan</p></button><button class=\"kq072zb\" data-tap=\"116:683\" data-name=\"go::import3::click\"><i class=\"ic ks8061e\" data-svg=\"vos84la\"></i><p class=\"t k1du07u8\">Add</p></button><button class=\"k1wqfkeo\" data-tap=\"116:688\" data-name=\"go::settings::click\"><i class=\"ic ks8061e\" data-svg=\"v1rdpg41\"></i><p class=\"t kp8rz43\">Settings</p></button></div></div>"
+},
+"Add manual task": {
+"id": "116:693",
+"html": "<div class=\"krt45jt\"><div class=\"k1eo1ck6\"><div class=\"k5u3xev\"><p class=\"t k1lbakzk\">9:41</p><p class=\"t kv3e4sh\">▮▮▮ • ▰</p></div><div class=\"k1kdrogi\"><i class=\"ic k9nk5si\" data-svg=\"v1cgx9fh\"></i><p class=\"t ku2075j\">STUDY AGENT</p></div><p class=\"t km6xaja\">Add Manual Task</p><p class=\"t k1xp5coy\">Add · Capture a task</p></div><div class=\"k66c9q3\"><i class=\"ic k1puyaps\" data-svg=\"v1pry2ns\"></i><div class=\"k149kqdk\"><p class=\"t k6yu0cs\">Capture an assignment</p><p class=\"t k1crf6qz\">Get it out of your head and into your plan.</p></div><button class=\"kh05rp5\" data-tap=\"116:708\" data-name=\"go::$listen::click\"><p class=\"t k1qv5ob8\">Dictate task</p></button><button class=\"k1eb9lwl\" data-tap=\"116:710\" data-name=\"go::docPicker::click\"><p class=\"t knxc6jp\">Upload document</p></button><button class=\"k13o3wqa\" data-tap=\"116:712\" data-name=\"go::$manual::click\"><p class=\"t k12377if\">Enter manually</p></button><button class=\"k13o3wqa\" data-tap=\"116:714\" data-name=\"go::import3::click\"><p class=\"t k12377if\">Back to detected deadlines</p></button></div><div class=\"kqrrz20\"><button class=\"k1wqfkeo\" data-tap=\"116:717\" data-name=\"go::home::click\"><i class=\"ic ks8061e\" data-svg=\"vfluvln\"></i><p class=\"t kp8rz43\">Home</p></button><button class=\"k1wqfkeo\" data-tap=\"116:721\" data-name=\"go::board::click\"><i class=\"ic ks8061e\" data-svg=\"vmmdx9q\"></i><p class=\"t kp8rz43\">Plan</p></button><button class=\"kq072zb\" data-tap=\"116:726\" data-name=\"go::import3::click\"><i class=\"ic ks8061e\" data-svg=\"v3lnl5l\"></i><p class=\"t k1du07u8\">Add</p></button><button class=\"k1wqfkeo\" data-tap=\"116:731\" data-name=\"go::settings::click\"><i class=\"ic ks8061e\" data-svg=\"v14cvh69\"></i><p class=\"t kp8rz43\">Settings</p></button></div></div>"
+},
+"Listening": {
+"id": "116:736",
+"html": "<div class=\"krt45jt\"><div class=\"k1eo1ck6\"><div class=\"k5u3xev\"><p class=\"t k1lbakzk\">9:41</p><p class=\"t kv3e4sh\">▮▮▮ • ▰</p></div><div class=\"k1kdrogi\"><i class=\"ic k9nk5si\" data-svg=\"v1odx1fh\"></i><p class=\"t ku2075j\">STUDY AGENT</p></div><p class=\"t km6xaja\">Listening…</p><p class=\"t k1xp5coy\">Add · Capture a task</p></div><div class=\"k66c9q3\"><div class=\"k1jzz64e\"><p class=\"t keehqey\">● Recording 0:08</p><p class=\"t k1xeqy3j\">Speak the assignment details.</p></div><div class=\"k149kqdk\"><div class=\"kilg0f2\"><div class=\"kqmlepz\"></div><div class=\"k1n2cyk8\"></div><div class=\"kzyizdn\"></div><div class=\"ks2g0sa\"></div><div class=\"k18ft932\"></div><div class=\"k1enhvof\"></div><div class=\"k16rex32\"></div><div class=\"k11lt6z9\"></div><div class=\"ktqucsa\"></div><div class=\"kafr53x\"></div><div class=\"k12w0ev0\"></div><div class=\"k2q7svw\"></div><div class=\"k1urwas9\"></div><div class=\"k1n2cyk8\"></div><div class=\"kqmlepz\"></div></div><p class=\"t k1crf6qz\">“Read chapter five for MATH 101 by Friday, about an hour and a half.”</p></div><button class=\"kh05rp5\" data-tap=\"116:754\" data-name=\"go::captureReview::click\"><p class=\"t k1qv5ob8\">Stop recording</p></button><button class=\"k13o3wqa\" data-tap=\"116:756\" data-name=\"go::capture::click\"><p class=\"t k12377if\">Cancel</p></button></div><div class=\"kqrrz20\"><button class=\"k1wqfkeo\" data-tap=\"116:759\" data-name=\"go::home::click\"><i class=\"ic ks8061e\" data-svg=\"vfluvln\"></i><p class=\"t kp8rz43\">Home</p></button><button class=\"k1wqfkeo\" data-tap=\"116:763\" data-name=\"go::board::click\"><i class=\"ic ks8061e\" data-svg=\"vmmdx9q\"></i><p class=\"t kp8rz43\">Plan</p></button><button class=\"kq072zb\" data-tap=\"116:768\" data-name=\"go::import3::click\"><i class=\"ic ks8061e\" data-svg=\"v3lnl5l\"></i><p class=\"t k1du07u8\">Add</p></button><button class=\"k1wqfkeo\" data-tap=\"116:773\" data-name=\"go::settings::click\"><i class=\"ic ks8061e\" data-svg=\"v14cvh69\"></i><p class=\"t kp8rz43\">Settings</p></button></div></div>"
+},
+"Document picker": {
+"id": "116:779",
+"html": "<div class=\"krt45jt\"><div class=\"k1eo1ck6\"><div class=\"k5u3xev\"><p class=\"t k1lbakzk\">9:41</p><p class=\"t kv3e4sh\">▮▮▮ • ▰</p></div><div class=\"k1kdrogi\"><i class=\"ic k9nk5si\" data-svg=\"vk848ot\"></i><p class=\"t ku2075j\">STUDY AGENT</p></div><p class=\"t km6xaja\">Choose a file</p><p class=\"t k1xp5coy\">Pick a file to read</p></div><div class=\"k66c9q3\"><div class=\"kk2h2s4\"><p class=\"t k15lb4cl\">Recent files</p></div><button class=\"k1wi0h3g\" data-tap=\"116:793\" data-name=\"go::$document::click\"><p class=\"t kywqihz\">↗</p><div class=\"k1okx6s4\"><p class=\"t kkrfnjg\">Math101_Reading.pdf</p><p class=\"t kaae39n\">PDF · 184 KB</p></div></button><button class=\"k13o3wqa\" data-tap=\"116:798\" data-name=\"go::capture::click\"><p class=\"t k12377if\">Cancel</p></button></div><div class=\"kqrrz20\"><button class=\"k1wqfkeo\" data-tap=\"116:801\" data-name=\"go::home::click\"><i class=\"ic ks8061e\" data-svg=\"vfluvln\"></i><p class=\"t kp8rz43\">Home</p></button><button class=\"k1wqfkeo\" data-tap=\"116:805\" data-name=\"go::board::click\"><i class=\"ic ks8061e\" data-svg=\"vmmdx9q\"></i><p class=\"t kp8rz43\">Plan</p></button><button class=\"kq072zb\" data-tap=\"116:810\" data-name=\"go::import3::click\"><i class=\"ic ks8061e\" data-svg=\"v198cwv1\"></i><p class=\"t k1du07u8\">Add</p></button><button class=\"k1wqfkeo\" data-tap=\"116:815\" data-name=\"go::settings::click\"><i class=\"ic ks8061e\" data-svg=\"v17e0soh\"></i><p class=\"t kp8rz43\">Settings</p></button></div></div>"
+}
+},
+"css": {
+"k1lbakzk": "flex-shrink:0;font-size:13px;font-weight:600;color:var(--c-ink);white-space:pre;",
+"kv3e4sh": "flex-shrink:0;font-size:12px;font-weight:600;color:var(--c-ink);white-space:pre;",
+"k5u3xev": "flex-shrink:0;width:362px;height:27px;position:relative;display:flex;flex-direction:row;justify-content:space-between;align-items:center;overflow:hidden;",
+"k9nk5si": "flex-shrink:0;width:25px;height:25px;",
+"ku2075j": "flex-shrink:0;font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--c-indigoInk);white-space:pre;",
+"k1kdrogi": "flex-shrink:0;position:relative;display:flex;flex-direction:row;gap:8px;justify-content:flex-start;align-items:center;overflow:hidden;",
+"km6xaja": "flex-shrink:0;width:362px;font-size:29px;font-weight:700;letter-spacing:-0.7px;color:var(--c-ink);white-space:pre-wrap;",
+"k1xp5coy": "flex-shrink:0;width:362px;font-size:12px;font-weight:500;color:var(--c-muted);white-space:pre-wrap;",
+"k1eo1ck6": "flex-shrink:0;width:402px;position:relative;display:flex;flex-direction:column;gap:6px;padding:9px 20px 7px 20px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"kvdx0al": "flex-shrink:0;width:330px;font-size:14px;font-weight:600;color:var(--c-tealInk);white-space:pre-wrap;",
+"k9r96xk": "flex-shrink:0;width:330px;font-size:12px;font-weight:500;color:var(--c-tealInk);white-space:pre-wrap;",
+"kh5g7eh": "flex-shrink:0;width:362px;background:var(--c-teal);border-radius:16px;position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 14px 14px 14px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"knxc6jp": "flex-shrink:0;font-size:14px;font-weight:600;color:var(--c-indigoInk);white-space:pre;",
+"k1eb9lwl": "flex-shrink:0;width:362px;height:48px;background:var(--c-indigo);border-radius:12px;position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;",
+"k15lb4cl": "flex-shrink:0;font-size:16px;font-weight:600;color:var(--c-ink);white-space:pre;",
+"kowbzb4": "flex-shrink:0;font-size:11px;font-weight:500;color:var(--c-muted);white-space:pre;",
+"kk2h2s4": "flex-shrink:0;width:362px;position:relative;display:flex;flex-direction:row;justify-content:space-between;align-items:center;overflow:hidden;",
+"kywqihz": "flex-shrink:0;width:24px;font-size:16px;font-weight:600;color:var(--c-action);white-space:pre-wrap;",
+"k1sf6xlw": "flex-shrink:0;width:216px;font-size:14px;font-weight:600;color:var(--c-ink);white-space:pre-wrap;",
+"k2ujzk3": "flex-shrink:0;width:216px;font-size:11px;font-weight:500;color:var(--c-muted);white-space:pre-wrap;",
+"k4chdvw": "flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;gap:3px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"k1m9kr34": "flex-shrink:0;font-size:11px;font-weight:600;color:var(--c-indigoInk);white-space:pre;",
+"k4l4zia": "flex-shrink:0;background:var(--c-indigo);border-radius:7px;position:relative;display:flex;flex-direction:row;gap:8px;padding:4px 8px 4px 8px;justify-content:flex-start;align-items:center;overflow:hidden;",
+"ktuofde": "flex-shrink:0;width:16px;height:16px;",
+"k1wi0h3g": "flex-shrink:0;width:362px;height:54px;background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);border-radius:12px;position:relative;display:flex;flex-direction:row;gap:5px;padding:0px 8px 0px 11px;justify-content:flex-start;align-items:center;overflow:hidden;",
+"k12377if": "flex-shrink:0;font-size:14px;font-weight:600;color:var(--c-ink);white-space:pre;",
+"koud0t0": "flex-shrink:0;width:177px;height:48px;background:var(--c-surface);border-radius:12px;position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;",
+"k1qv5ob8": "flex-shrink:0;font-size:14px;font-weight:600;color:var(--c-onAction);white-space:pre;",
+"knmfd5r": "flex-shrink:0;width:177px;height:48px;background:var(--c-action);border-radius:12px;position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;",
+"k1peobm2": "flex-shrink:0;width:362px;position:relative;display:flex;flex-direction:row;gap:8px;justify-content:flex-start;align-items:center;overflow:hidden;",
+"k66c9q3": "flex-shrink:0;width:402px;height:666px;position:relative;display:flex;flex-direction:column;gap:9px;padding:4px 20px 8px 20px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"ks8061e": "flex-shrink:0;width:22px;height:22px;",
+"kp8rz43": "flex-shrink:0;font-size:11px;font-weight:600;color:var(--c-muted);white-space:pre;",
+"k1wqfkeo": "flex-shrink:0;width:91px;height:54px;border-radius:12px;position:relative;display:flex;flex-direction:column;gap:4px;justify-content:center;align-items:center;overflow:hidden;",
+"k1du07u8": "flex-shrink:0;font-size:11px;font-weight:600;color:var(--c-action);white-space:pre;",
+"kq072zb": "flex-shrink:0;width:91px;height:54px;background:var(--c-indigo);border-radius:12px;position:relative;display:flex;flex-direction:column;gap:4px;justify-content:center;align-items:center;overflow:hidden;",
+"kqrrz20": "flex-shrink:0;width:402px;height:73px;background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);position:relative;display:flex;flex-direction:row;padding:0px 19px 0px 19px;justify-content:center;align-items:center;overflow:hidden;",
+"krt45jt": "width:402px;height:874px;background:var(--c-canvas);border-radius:24px;position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"kkrfnjg": "flex-shrink:0;width:278px;font-size:14px;font-weight:600;color:var(--c-ink);white-space:pre-wrap;",
+"kaae39n": "flex-shrink:0;width:278px;font-size:11px;font-weight:500;color:var(--c-muted);white-space:pre-wrap;",
+"k1okx6s4": "flex-shrink:0;position:relative;display:flex;flex-direction:column;gap:3px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"kh05rp5": "flex-shrink:0;width:362px;height:48px;background:var(--c-action);border-radius:12px;position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;",
+"k13o3wqa": "flex-shrink:0;width:362px;height:48px;background:var(--c-surface);border-radius:12px;position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;",
+"k1puyaps": "flex-shrink:0;width:330px;height:75px;",
+"k6yu0cs": "flex-shrink:0;width:332px;font-size:16px;font-weight:600;color:var(--c-violetInk);white-space:pre-wrap;",
+"k1crf6qz": "flex-shrink:0;width:332px;font-size:13px;font-weight:400;color:var(--c-violetInk);white-space:pre-wrap;",
+"k149kqdk": "flex-shrink:0;width:362px;background:var(--c-violet);border-radius:16px;position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 14px 14px 14px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"keehqey": "flex-shrink:0;width:330px;font-size:14px;font-weight:600;color:var(--c-dangerInk);white-space:pre-wrap;",
+"k1xeqy3j": "flex-shrink:0;width:330px;font-size:12px;font-weight:500;color:var(--c-dangerInk);white-space:pre-wrap;",
+"k1jzz64e": "flex-shrink:0;width:362px;background:var(--c-danger);border-radius:16px;position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 14px 14px 14px;justify-content:flex-start;align-items:flex-start;overflow:hidden;",
+"kqmlepz": "flex-shrink:0;width:4px;height:8px;background:var(--c-action);border-radius:2px;",
+"k1n2cyk8": "flex-shrink:0;width:4px;height:16px;background:var(--c-action);border-radius:2px;",
+"kzyizdn": "flex-shrink:0;width:4px;height:26px;background:var(--c-action);border-radius:2px;",
+"ks2g0sa": "flex-shrink:0;width:4px;height:14px;background:var(--c-action);border-radius:2px;",
+"k18ft932": "flex-shrink:0;width:4px;height:32px;background:var(--c-action);border-radius:2px;",
+"k1enhvof": "flex-shrink:0;width:4px;height:22px;background:var(--c-action);border-radius:2px;",
+"k16rex32": "flex-shrink:0;width:4px;height:10px;background:var(--c-action);border-radius:2px;",
+"k11lt6z9": "flex-shrink:0;width:4px;height:28px;background:var(--c-action);border-radius:2px;",
+"ktqucsa": "flex-shrink:0;width:4px;height:36px;background:var(--c-action);border-radius:2px;",
+"kafr53x": "flex-shrink:0;width:4px;height:20px;background:var(--c-action);border-radius:2px;",
+"k12w0ev0": "flex-shrink:0;width:4px;height:30px;background:var(--c-action);border-radius:2px;",
+"k2q7svw": "flex-shrink:0;width:4px;height:12px;background:var(--c-action);border-radius:2px;",
+"k1urwas9": "flex-shrink:0;width:4px;height:24px;background:var(--c-action);border-radius:2px;",
+"kilg0f2": "flex-shrink:0;position:relative;display:flex;flex-direction:row;gap:4px;justify-content:flex-start;align-items:center;overflow:hidden;"
+},
+"svgRef": {
+"v5ihi1p": "121:125",
+"vteh08d": "150:81",
+"v1rildn1": "150:84",
+"v1dp3x2l": "150:87",
+"vfluvln": "116:626",
+"vmmdx9q": "116:630",
+"v198cwv1": "116:635",
+"v17e0soh": "116:640",
+"vhg7x9": "121:129",
+"vos84la": "116:684",
+"v1rdpg41": "116:689",
+"v1cgx9fh": "121:133",
+"v1pry2ns": "121:137",
+"v3lnl5l": "116:727",
+"v14cvh69": "116:732",
+"v1odx1fh": "121:147",
+"vk848ot": "121:151"
+},
+"reactions": {
+"116:591": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:110",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:111",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:137",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:140",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:143",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:68",
+"e": {
+"k": "66%"
+}
+},
+{
+"s": "119:71",
+"e": {
+"k": "60%"
+}
+},
+{
+"s": "119:72",
+"e": {
+"k": "90%"
+}
+},
+{
+"s": "119:73",
+"e": {
+"k": "40%"
+}
+}
+]
+}
+],
+"116:596": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:135"
+},
+{
+"k": true
+}
+]
+},
+"a": [
+{
+"s": "119:135",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:136",
+"e": {
+"k": "☐"
+}
+},
+{
+"s": "119:112",
+"e": {
+"f": "SUBTRACTION",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 1
+}
+]
+}
+}
+]
+},
+{
+"c": null,
+"a": [
+{
+"s": "119:135",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:136",
+"e": {
+"k": "☑"
+}
+},
+{
+"s": "119:112",
+"e": {
+"f": "ADDITION",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 1
+}
+]
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 0
+}
+]
+},
+"a": [
+{
+"s": "119:113",
+"e": {
+"k": "Confirm selected (0)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 1
+}
+]
+},
+"a": [
+{
+"s": "119:113",
+"e": {
+"k": "Confirm selected (1)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 2
+}
+]
+},
+"a": [
+{
+"s": "119:113",
+"e": {
+"k": "Confirm selected (2)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 3
+}
+]
+},
+"a": [
+{
+"s": "119:113",
+"e": {
+"k": "Confirm selected (3)"
+}
+}
+]
+}
+]
+}
+]
+}
+],
+"150:81": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Edit detected task",
+"nav": "NAVIGATE",
+"tr": null
+}
+]
+}
+],
+"116:603": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:138"
+},
+{
+"k": true
+}
+]
+},
+"a": [
+{
+"s": "119:138",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:139",
+"e": {
+"k": "☐"
+}
+},
+{
+"s": "119:112",
+"e": {
+"f": "SUBTRACTION",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 1
+}
+]
+}
+}
+]
+},
+{
+"c": null,
+"a": [
+{
+"s": "119:138",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:139",
+"e": {
+"k": "☑"
+}
+},
+{
+"s": "119:112",
+"e": {
+"f": "ADDITION",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 1
+}
+]
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 0
+}
+]
+},
+"a": [
+{
+"s": "119:113",
+"e": {
+"k": "Confirm selected (0)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 1
+}
+]
+},
+"a": [
+{
+"s": "119:113",
+"e": {
+"k": "Confirm selected (1)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 2
+}
+]
+},
+"a": [
+{
+"s": "119:113",
+"e": {
+"k": "Confirm selected (2)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 3
+}
+]
+},
+"a": [
+{
+"s": "119:113",
+"e": {
+"k": "Confirm selected (3)"
+}
+}
+]
+}
+]
+}
+]
+}
+],
+"116:610": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:141"
+},
+{
+"k": true
+}
+]
+},
+"a": [
+{
+"s": "119:141",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:142",
+"e": {
+"k": "☐"
+}
+},
+{
+"s": "119:112",
+"e": {
+"f": "SUBTRACTION",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 1
+}
+]
+}
+}
+]
+},
+{
+"c": null,
+"a": [
+{
+"s": "119:141",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:142",
+"e": {
+"k": "☑"
+}
+},
+{
+"s": "119:112",
+"e": {
+"f": "ADDITION",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 1
+}
+]
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 0
+}
+]
+},
+"a": [
+{
+"s": "119:113",
+"e": {
+"k": "Confirm selected (0)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 1
+}
+]
+},
+"a": [
+{
+"s": "119:113",
+"e": {
+"k": "Confirm selected (1)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 2
+}
+]
+},
+"a": [
+{
+"s": "119:113",
+"e": {
+"k": "Confirm selected (2)"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 3
+}
+]
+},
+"a": [
+{
+"s": "119:113",
+"e": {
+"k": "Confirm selected (3)"
+}
+}
+]
+}
+]
+}
+]
+}
+],
+"116:618": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Edit detected task",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:620": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:135"
+},
+{
+"k": true
+}
+]
+},
+"a": [
+{
+"s": "119:137",
+"e": {
+"k": true
+}
+}
+]
+},
+{
+"c": null,
+"a": [
+{
+"s": "119:137",
+"e": {
+"k": false
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:138"
+},
+{
+"k": true
+}
+]
+},
+"a": [
+{
+"s": "119:140",
+"e": {
+"k": true
+}
+}
+]
+},
+{
+"c": null,
+"a": [
+{
+"s": "119:140",
+"e": {
+"k": false
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:141"
+},
+{
+"k": true
+}
+]
+},
+"a": [
+{
+"s": "119:143",
+"e": {
+"k": true
+}
+}
+]
+},
+{
+"c": null,
+"a": [
+{
+"s": "119:143",
+"e": {
+"k": false
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:135"
+},
+{
+"k": true
+}
+]
+},
+"a": [
+{
+"s": "119:72",
+"e": {
+"k": "82%"
+}
+}
+]
+},
+{
+"c": null,
+"a": [
+{
+"s": "119:72",
+"e": {
+"k": "90%"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:138"
+},
+{
+"k": true
+}
+]
+},
+"a": [
+{
+"s": "119:71",
+"e": {
+"k": "50%"
+}
+}
+]
+},
+{
+"c": null,
+"a": [
+{
+"s": "119:71",
+"e": {
+"k": "60%"
+}
+}
+]
+}
+]
+},
+{
+"if": [
+{
+"c": {
+"f": "EQUALS",
+"a": [
+{
+"v": "119:112"
+},
+{
+"k": 0
+}
+]
+},
+"a": [
+{
+"s": "119:68",
+"e": {
+"k": "66%"
+}
+}
+]
+},
+{
+"c": null,
+"a": [
+{
+"s": "119:110",
+"e": {
+"k": true
+}
+},
+{
+"s": "119:111",
+"e": {
+"k": false
+}
+},
+{
+"s": "119:68",
+"e": {
+"k": "64%"
+}
+}
+]
+}
+]
+}
+]
+}
+],
+"116:622": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add manual task",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:625": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:629": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:639": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Settings",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:667": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:90",
+"e": {
+"k": "Math Quiz review"
+}
+},
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:669": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:91",
+"e": {
+"k": "MATH 101 · Fri Oct 30"
+}
+},
+{
+"s": "119:92",
+"e": {
+"k": "Fri Oct 30"
+}
+},
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:671": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:674": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:678": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:683": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:688": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Settings",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:708": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:105",
+"e": {
+"k": "Read Ch. 5"
+}
+},
+{
+"s": "119:106",
+"e": {
+"k": "MATH 101"
+}
+},
+{
+"s": "119:107",
+"e": {
+"k": "Friday, October 30"
+}
+},
+{
+"s": "119:108",
+"e": {
+"k": "1.5 hours"
+}
+},
+{
+"go": "Listening",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:710": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Document picker",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:712": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:105",
+"e": {
+"k": "Read Ch. 5"
+}
+},
+{
+"s": "119:106",
+"e": {
+"k": "MATH 101"
+}
+},
+{
+"s": "119:107",
+"e": {
+"k": "Friday, October 30"
+}
+},
+{
+"s": "119:108",
+"e": {
+"k": "1 hour"
+}
+},
+{
+"go": "Edit task",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:714": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:717": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:721": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:726": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:731": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Settings",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:754": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Review task",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:756": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add manual task",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:759": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:763": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:768": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:773": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Settings",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:793": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"s": "119:105",
+"e": {
+"k": "Read Ch. 5"
+}
+},
+{
+"s": "119:106",
+"e": {
+"k": "MATH 101"
+}
+},
+{
+"s": "119:107",
+"e": {
+"k": "Friday, October 30"
+}
+},
+{
+"s": "119:108",
+"e": {
+"k": "1 hour"
+}
+},
+{
+"go": "Review task",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:798": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add manual task",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:801": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Dashboard",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:805": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Plan Hub",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:810": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Add deadlines",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+],
+"116:815": [
+{
+"tr": "ON_CLICK",
+"a": [
+{
+"go": "Settings",
+"nav": "NAVIGATE",
+"tr": "DISSOLVE:0.1599999964237213"
+}
+]
+}
+]
+},
+"fails": []
+}
