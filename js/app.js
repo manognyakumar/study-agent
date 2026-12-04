@@ -70,8 +70,16 @@
   }
 
   /* ---------- rendering ---------- */
+  // Inline SVGs reuse ids like "x0" for clip paths; make them unique per icon so they don't clash
+  let iconSeq = 0;
   function hydrateIcons(root) {
-    root.querySelectorAll('[data-svg]').forEach((el) => { el.innerHTML = D.svgs[el.dataset.svg] || ''; });
+    root.querySelectorAll('[data-svg]').forEach((el) => {
+      const n = 'i' + (++iconSeq) + '_';
+      el.innerHTML = (D.svgs[el.dataset.svg] || '')
+        .replace(/\bid="([^"]+)"/g, (m, id) => `id="${n}${id}"`)
+        .replace(/url\(#([^)]+)\)/g, (m, id) => `url(#${n}${id})`)
+        .replace(/href="#([^"]+)"/g, (m, id) => `href="#${n}${id}"`);
+    });
   }
 
   function applyBindings(root) {

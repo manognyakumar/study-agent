@@ -44,6 +44,8 @@ test('no console errors on any screen', async ({ page }) => {
     await expect.poll(() => page.evaluate(() => window.__SA.screen)).toBe(n);
     const missingIcons = await page.locator('#stage .screen:last-child i[data-svg]:empty').count();
     expect(missingIcons, `${n} has empty icons`).toBe(0);
+    const dupIds = await page.evaluate(() => { const ids = [...document.querySelectorAll('#stage [id]')].map((e) => e.id); return ids.filter((id, i) => ids.indexOf(id) !== i); });
+    expect(dupIds, `${n} has duplicate SVG ids`).toEqual([]);
   }
   expect(errors).toEqual([]);
 });
