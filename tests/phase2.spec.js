@@ -133,6 +133,20 @@ test.describe('3 · Kanban drag and drop', () => {
     await expect(column(page, 'progress')).toContainText('Reading notes');
   });
 
+  test('real touch input (Chrome DevTools touch events): swipe right moves the card', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'needs a touch-enabled phone viewport');
+    await start(page, 'plan-hub');
+    const from = await card(page, 'Reading notes').locator('.k683kns').boundingBox();
+    const to = await column(page, 'progress').boundingBox();
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+    const x0 = from.x + from.width / 2, y0 = from.y + 20, x1 = to.x + to.width / 2;
+    await touch('touchStart', x0, y0);
+    for (let i = 1; i <= 8; i++) await touch('touchMove', x0 + ((x1 - x0) * i) / 8, y0 + 2);
+    await touch('touchEnd');
+    await expect(column(page, 'progress')).toContainText('Reading notes');
+  });
+
   test('keyboard: the Move button is reachable and moves the card', async ({ page }) => {
     await start(page, 'plan-hub');
     await button(page, 'Move Reading notes to In progress').focus();
@@ -201,6 +215,19 @@ test.describe('5 · Dictation', () => {
     await see(page, '“Read chapter seven for ISTE 120 by Thursday, about two hours”');
     await tap(page, 'Stop recording'); await on(page, 'Review task');
     await see(page, 'Read chapter 7', 'ISTE 120', 'Thursday, October 29', '2 hours');
+  });
+
+  test('fields that were not said get the form defaults, not the sample answers', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.SpeechRecognition = class {
+        start() { setTimeout(() => this.onresult({ results: [[{ transcript: 'Read chapter seven' }]] }), 50); }
+        stop() {} abort() {}
+      };
+    });
+    await start(page, 'add-manual-task');
+    await tap(page, 'Dictate task'); await see(page, '“Read chapter seven”');
+    await tap(page, 'Stop recording');
+    await see(page, 'Read chapter 7', 'CIT 260', 'Tuesday, October 27', '1 hour'); await notSee(page, 'MATH 101', '1.5 hours');
   });
 
   test('blocked microphone falls back to the sample transcript', async ({ page }) => {

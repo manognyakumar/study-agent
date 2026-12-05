@@ -40,8 +40,9 @@ test('Flow 1 · checkbox counts 0–3 and Confirm with 0 does nothing', async ({
 });
 
 test('Flow 2 · dictate a task, edit it, save to Plan Hub', async ({ page }) => {
+  await page.addInitScript(() => { delete window.webkitSpeechRecognition; delete window.SpeechRecognition; });
   await start(page, 'add-manual-task');
-  // Headless Chromium has no speech service, so the Figma sample transcript is the fallback
+  // No Speech API: Figma's sample transcript (Phase 2 dictation is in phase2.spec.js)
   await tap(page, 'Dictate task'); await on(page, 'Listening'); await see(page, 'Recording 0:08');
   await tap(page, 'Stop recording'); await on(page, 'Review task');
   await see(page, 'Read Ch. 5', 'MATH 101', 'Friday, October 30', '1.5 hours');

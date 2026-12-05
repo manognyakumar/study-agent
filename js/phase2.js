@@ -216,7 +216,7 @@
       return true;
     }
     if (id === T.enterManually) {
-      S[V.cTitle] = ''; S[V.cCourse] = 'CIT 260'; S[V.cDate] = WEEK[1].long; S[V.cHours] = hoursLong(1);
+      Object.assign(S, blankCapture());
       ui.edit = 'title'; ui.err = ''; ui.fieldOpened = true;
       api.show('Edit task');
       return true;
@@ -232,6 +232,7 @@
     if (id === T.stopRecording) stopSpeech(true);
     return false;
   }
+  function blankCapture() { return { [V.cTitle]: '', [V.cCourse]: 'CIT 260', [V.cDate]: WEEK[1].long, [V.cHours]: hoursLong(1) }; }
   function nextCol(id) { const t = tasks(api.state).find((x) => x.id === id); return t.col === 'todo' ? 'progress' : t.col === 'progress' ? 'done' : 'progress'; }
   function openEditor(f) { ui.err = ''; ui.edit = ui.edit === f ? null : f; ui.fieldOpened = !!ui.edit; api.refresh(); }
 
@@ -246,7 +247,10 @@
       const due = dayByLong(S[V.cDate]);
       m.custom.push({ id: 'c' + (++m.seq), title: String(S[V.cTitle]).trim(), course: S[V.cCourse], due: due < 0 ? 4 : due, hours: parseHours(S[V.cHours]) || 1 });
     }
-    if (id === T.stopRecording && ui.speech && ui.speech.text) Object.assign(S, parseSpeech(ui.speech.text, S));
+    if (id === T.stopRecording && ui.speech && ui.speech.text) {
+      // what was heard, on top of the same defaults as Enter manually (not the sample's answers)
+      Object.assign(S, blankCapture(), { [V.cTitle]: ui.speech.text.slice(0, 60) }, parseSpeech(ui.speech.text, S));
+    }
   }
 
   /* ---------- rendering the generated parts ---------- */
