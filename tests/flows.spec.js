@@ -1,6 +1,10 @@
 // Scenarios ported from the in-Figma simulator (SESSION_2026-11-24_Figma_Readiness.md §5).
+// Phase 2 replaced some Figma presets with real inputs; those steps are marked "Phase 2" and
+// the full Phase 2 coverage lives in phase2.spec.js.
 const { test, expect } = require('@playwright/test');
-const { tap, on, see, notSee, start, nav } = require('./helpers');
+const { tap, on, see, notSee, start, nav, screen } = require('./helpers');
+/** The Kanban card for a task (Phase 2 draws the board from the task model). */
+const card = (page, title) => screen(page).locator('.p2-card').filter({ hasText: title });
 
 test('Flow 1 · confirm deadlines, edit one, confirm, undo', async ({ page }) => {
   await start(page, 'dashboard');
@@ -35,27 +39,31 @@ test('Flow 1 · checkbox counts 0–3 and Confirm with 0 does nothing', async ({
   await tap(page, 'Use date: Fri Oct 30'); await see(page, 'MATH 101 · Fri Oct 30');
 });
 
-test('Flow 2 · dictate a task, edit hours, save to Plan Hub', async ({ page }) => {
+test('Flow 2 · dictate a task, edit it, save to Plan Hub', async ({ page }) => {
+  await page.addInitScript(() => { delete window.webkitSpeechRecognition; delete window.SpeechRecognition; });
   await start(page, 'add-manual-task');
+  // No Speech API: Figma's sample transcript (Phase 2 dictation is in phase2.spec.js)
   await tap(page, 'Dictate task'); await on(page, 'Listening'); await see(page, 'Recording 0:08');
   await tap(page, 'Stop recording'); await on(page, 'Review task');
   await see(page, 'Read Ch. 5', 'MATH 101', 'Friday, October 30', '1.5 hours');
+  // Phase 2: rows open inline editors instead of cycling preset values
   await tap(page, 'Estimated hours'); await on(page, 'Edit task');
-  await tap(page, 'Estimated hours'); await see(page, '2 hours');
-  await tap(page, 'Estimated hours'); await see(page, '1 hour');
-  await tap(page, 'Estimated hours'); await see(page, '1.5 hours');
-  await tap(page, 'Title'); await see(page, 'Read chapter 5');
-  await tap(page, 'Course'); await see(page, 'ISTE 120');
-  await tap(page, 'Due date'); await see(page, 'Thursday, October 29');
+  await page.getByRole('button', { name: 'Half an hour more' }).click(); await see(page, '2 hours');
+  await page.getByRole('button', { name: 'Half an hour less' }).click(); await page.getByRole('button', { name: 'Half an hour less' }).click(); await see(page, '1 hour');
+  await tap(page, 'Title'); await page.getByRole('textbox', { name: 'Title' }).fill('Read chapter 5');
+  await tap(page, 'Course'); await page.getByRole('combobox', { name: 'Course' }).selectOption('ISTE 120');
+  await tap(page, 'Due date'); await page.getByRole('combobox', { name: 'Due date' }).selectOption('Thursday, October 29');
   await tap(page, 'Done', { exact: true }); await on(page, 'Review task');
-  await see(page, 'Read chapter 5', 'ISTE 120', 'Thursday, October 29');
+  await see(page, 'Read chapter 5', 'ISTE 120', 'Thursday, October 29', '1 hour');
   await tap(page, 'Save task'); await on(page, 'Plan Hub');
-  await see(page, 'Read chapter 5', '1.5 hours', '✓');
+  await expect(card(page, 'Read chapter 5')).toContainText('Thu Oct 29 · 1 h');
 });
 
-test('Flow 2 · enter manually and upload document start at 1 hour', async ({ page }) => {
+test('Flow 2 · enter manually opens an empty form; upload document starts at 1 hour', async ({ page }) => {
   await start(page, 'add-manual-task');
-  await tap(page, 'Enter manually'); await on(page, 'Edit task'); await see(page, '1 hour', 'Read Ch. 5');
+  await tap(page, 'Enter manually'); await on(page, 'Edit task');                       // Phase 2: a real form
+  await expect(page.getByRole('textbox', { name: 'Title' })).toBeFocused();
+  await expect(page.getByRole('textbox', { name: 'Title' })).toHaveValue('');
   await tap(page, 'Back to review'); await on(page, 'Review task'); await tap(page, 'Cancel'); await on(page, 'Add manual task');
   await tap(page, 'Upload document'); await on(page, 'Document picker');
   await tap(page, 'Math101_Reading.pdf'); await on(page, 'Review task'); await see(page, '1 hour');
@@ -67,7 +75,7 @@ test('Flow 3 · replan the week: 4 h estimate, move reading to Thursday', async 
   await tap(page, 'Project Draft'); await on(page, 'Project Draft');
   await tap(page, '4 hours', { exact: true }); await see(page, '4 hours');
   await tap(page, 'Move to In progress'); await on(page, 'Plan Hub');
-  await see(page, 'Fri Oct 30 · 4 h'); await notSee(page, 'Move');
+  await see(page, 'Fri Oct 30 · 4 h'); await expect(card(page, 'Project Draft')).not.toContainText('Move');
   await tap(page, 'Timetable', { exact: true }); await on(page, 'Timetable');
   await see(page, '5 of 4 h planned', 'Over capacity. Move a study block in Kanban.', '1:00–5:00 PM · 4 h', 'Reading notes');
   await tap(page, 'Adjust in Kanban'); await on(page, 'Plan Hub');
@@ -88,7 +96,7 @@ test('Flow 3 · Thursday without moving shows 1 of 4 h', async ({ page }) => {
 
 test('Mark as done · Kanban, dashboard, course details, timetable, reopen', async ({ page }) => {
   await start(page, 'plan-hub');
-  await tap(page, 'Move', { exact: true }); await see(page, 'Fri Oct 30 · 2 h'); await notSee(page, 'Move');
+  await tap(page, 'Move', { exact: true }); await see(page, 'Fri Oct 30 · 2 h'); await expect(card(page, 'Project Draft')).not.toContainText('Move');
   await tap(page, 'Project Draft'); await on(page, 'Project Draft');
   await notSee(page, 'Move to In progress'); await tap(page, 'Mark as done'); await on(page, 'Plan Hub');
   await see(page, 'Completed Oct 28');
@@ -146,7 +154,10 @@ test('Flow 5 · first run: syllabus milestones, edit one, import', async ({ page
   await see(page, 'Add selected (4)');
   await tap(page, 'Final Project'); await see(page, 'Add selected (5)');
   await tap(page, 'Edit milestone', { exact: true }); await on(page, 'Edit milestone');
-  await tap(page, 'Read chapter 6'); await on(page, 'Review milestones'); await see(page, 'Read chapter 6');
+  await tap(page, 'Read chapter 6');                                                     // Phase 2: opens an inline editor
+  await page.getByRole('button', { name: 'Use suggestion: Read chapter 6' }).click();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await on(page, 'Review milestones'); await see(page, 'Read chapter 6');
   await tap(page, 'Lab Report 2'); await see(page, 'Add selected (4)');
   await tap(page, 'Add selected (4)'); await on(page, 'Syllabus imported');
   await see(page, 'Read chapter 6', 'Midterm Exam', 'Lab Report 3', 'Final Project'); await notSee(page, 'Lab Report 2');
