@@ -1,4 +1,4 @@
-# Phase 2: making the inputs real (plan only, not built)
+# Phase 2: making the inputs real (built, all 7 items)
 
 Phase 1 copies the Figma prototype exactly, so a few inputs are faked the same way Figma fakes them.
 Each item below is a separate change. Nothing gets built until the team approves it.
@@ -18,4 +18,12 @@ Each item below is a separate change. Nothing gets built until the team approves
 - Each item gets Playwright tests before it ships, and `npm test` must still pass for Phase 1's scenarios.
 - Order of work: 1 and 2 (forms), then 6, then 3 and 4, then 7, then 5.
 
-Waiting for the team's go-ahead and a pick of which items to do.
+## Status (2026-12-05)
+The team approved all seven items, and all seven are built in `js/phase2.js`, with tests in `tests/phase2.spec.js`.
+Decisions made while building:
+- **Health %**: each course keeps its Figma starting value. Finishing a task adds (100 − course %) × task hours ÷ the course's total hours, and the overall score goes up by the average of those gains. Project Draft keeps Figma's own rule, so the demo numbers are unchanged.
+- **Phase 1 tests**: only the steps for replaced inputs were rewritten (dictate/edit fields, Enter manually, Edit milestone, and "no Move button" now checks the Project Draft card). Every other Figma scenario is unchanged and passes.
+- **Captured tasks and confirmed deadlines** now appear as Kanban cards; the old list rows under the board are hidden. Several captured tasks can be saved, not just one.
+- **Timetable**: blocks start at 1:00 PM or after a class event (Thursday's Sketch review). Project Draft and Reading notes keep their Figma days; other tasks go on the earliest day with room before their due date.
+- **Course bars** for all four courses now follow their %. In Figma only the ISTE 120 bar did, so CIT 260 now shrinks to 50% after HW3 is confirmed. ⚠ marks the lowest course.
+- Not covered: Reading notes has no due date, so it doesn't appear in MATH 101's course details (same as Figma).

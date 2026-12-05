@@ -20,6 +20,16 @@ A web version of the Study Agent Hi-fi v2 prototype (ISTE.260.600, Group 6). It 
 
 Sample data: today is Monday, October 26, 2026.
 
+## Phase 2: real inputs
+Phase 1 copied the Figma prototype exactly. Phase 2 (see `PHASE2_PLAN.md`) makes the faked inputs real:
+- **Enter manually** opens an empty form: title field, course picker, a date picker for the sample week, and an hours stepper in 0.5 h steps.
+- **Edit task / Edit detected task / Edit milestone**: each row opens an inline editor. Figma's quick picks (e.g. *Use title: Math Quiz review*) still work.
+- **Kanban**: drag cards between columns with a mouse, or swipe sideways on a phone. Each card also has a button (**Move**, **Mark done**, **Reopen**) for keyboard users.
+- **Mark as done** works for every card, including from the ☐ in course details. Health %: each course starts from its Figma value and finishing a task closes the gap to 100% by that task's share of the course's hours. Project Draft keeps Figma's own numbers (40% → 70%, 66% → 74%).
+- **Dictate** uses the browser's speech recognition (Chrome, Safari) and fills the fields from what you say. If it isn't available or the mic is blocked, the Figma sample transcript is used.
+- **Progress is saved** in this browser (`localStorage`). **Reset sample data** is in the panel and at the bottom of Settings; the flow buttons and Restart still reset too.
+- **Timetable**: every day can be picked. Blocks come from the Kanban estimates: they start at 1:00 PM (after any class event), and new tasks go on the earliest day with room before their due date.
+
 ## How it is built
 The screens are not rebuilt by hand. `tools/build_data.py` turns the raw Figma export into three files:
 - the layout of each screen (`js/data.js`);
@@ -28,13 +38,15 @@ The screens are not rebuilt by hand. `tools/build_data.py` turns the raw Figma e
 
 `js/app.js` is a small interpreter that runs those Figma rules. Because the logic comes straight from Figma, the web version behaves the same, including Figma quirks.
 
+`js/phase2.js` plugs into the interpreter through a few hooks. It handles the real inputs, keeps a small task model next to the Figma variables, and shows derived values (health %, timetable labels) as an overlay, so the Figma rules still run unchanged.
+
 No build step and no framework: plain HTML, CSS and JS served by GitHub Pages.
 
 ## Development
 ```sh
 npm install && npx playwright install chromium
 npm run serve          # http://localhost:8080
-npm test               # flow scenarios + audits, desktop and phone
+npm test               # flow scenarios, Phase 2 tests and audits, desktop and phone
 BASE_URL=https://manognyakumar.github.io/study-agent/ npm test   # against the live site
 npm run build:data     # rebuild js/data.js and css from figma-export/
 ```

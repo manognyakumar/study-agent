@@ -9,10 +9,15 @@
  *   data-bg="<var>"  background colour from the variable
  *   data-tap="<id>"  run the Figma reactions for that node on click
  * State is keyed by Figma variable ID (some names exist twice in different collections).
+ *
+ * Phase 2 (js/phase2.js) plugs in through window.SA_EXT: it can handle a tap itself,
+ * react after the Figma rules ran, overlay derived values for display, and add
+ * generated parts to a screen. The Figma rules and data stay untouched.
  */
 (function () {
   'use strict';
   const D = window.SA_DATA;
+  const X = window.SA_EXT || null;
   const FLOWS = [
     { n: 1, name: 'Confirm deadlines', start: 'Dashboard' },
     { n: 2, name: 'Capture a task', start: 'Add manual task' },
@@ -21,6 +26,7 @@
     { n: 5, name: 'First-run setup', start: 'First-run dashboard' },
   ];
   const DISSOLVE_MS = 160;
+  const DARK = '119:96';   // the "dark" variable the Dark mode row toggles
 
   let state = {};
   let current = null; // screen name
@@ -82,7 +88,11 @@
     });
   }
 
+  // Values shown on screen: the Figma state, plus Phase 2's derived values on top
+  const view = () => (X ? X.view(state) : state);
+
   function applyBindings(root) {
+    const state = view();
     root.querySelectorAll('[data-v]').forEach((el) => el.classList.toggle('is-hidden', !state[el.dataset.v]));
     root.querySelectorAll('[data-t]').forEach((el) => {
       const target = el.firstElementChild && el.firstElementChild.tagName === 'SPAN' && el.children.length === 1 ? el.firstElementChild : el;
@@ -107,6 +117,7 @@
     root.querySelectorAll('button').forEach((b) => { b.type = 'button'; });
     hydrateIcons(wrap);
     applyBindings(wrap);
+    if (X) X.render(name, wrap.firstElementChild);
     return wrap;
   }
 
@@ -119,6 +130,7 @@
     document.title = name + ' · Study Agent prototype';
     history.replaceState(null, '', '#/' + slug(name));
     markFlow();
+    if (X) X.save();
     if (prev) {
       const dissolve = transition && transition.startsWith('DISSOLVE');
       if (dissolve && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -135,22 +147,34 @@
   }
 
   function tap(id) {
+    if (X && X.tap(id)) return;            // handled by Phase 2
     const rs = D.reactions[id];
     if (!rs) return;
     const nav = {};
     for (const r of rs) if (r.tr === 'ON_CLICK') run(r.a, nav);
+    if (X) X.afterTap(id, nav);
     if (nav.to) show(nav.to, nav.tr);
-    else applyBindings(screenEl);
+    else refresh();
+  }
+
+  // Re-apply bindings and Phase 2's generated parts on the current screen
+  function refresh() {
+    if (!screenEl) return;
+    applyBindings(screenEl);
+    if (X) X.render(current, screenEl.firstElementChild);
+    if (X) X.save();
   }
 
   function restart(startName) {
     state = Object.assign({}, D.defaults);
+    if (X) X.reset();
     setTheme(false);
     show(startName, null);
   }
 
   /* ---------- input ---------- */
   stage.addEventListener('click', (e) => {
+    if (e.target.closest('.p2-ui')) return;   // Phase 2 form controls handle their own input
     const t = e.target.closest('[data-tap]');
     if (t && stage.contains(t)) { e.stopPropagation(); tap(t.dataset.tap); return; }
     // Like Figma: clicking a non-interactive spot flashes the hotspots
@@ -161,11 +185,11 @@
     }
   });
   stage.addEventListener('keydown', (e) => {
-    const t = e.target.closest('i[data-tap]');
+    const t = e.target.closest('i[data-tap], [role="button"][data-tap]');
     if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(t.dataset.tap); }
   });
   document.addEventListener('keydown', (e) => {
-    if ((e.key === 'r' || e.key === 'R') && !e.metaKey && !e.ctrlKey && !e.altKey && !/INPUT|TEXTAREA/.test(e.target.tagName)) restart(flowStartFor(current));
+    if ((e.key === 'r' || e.key === 'R') && !e.metaKey && !e.ctrlKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !e.target.isContentEditable) restart(flowStartFor(current));
   });
 
   /* ---------- flow panel ---------- */
@@ -206,12 +230,24 @@
 
   /* ---------- boot ---------- */
   state = Object.assign({}, D.defaults);
-  setTheme(false);
   const fromHash = bySlug[(location.hash || '').replace(/^#\/?/, '')];
   const flowFromHash = fromHash && FLOWS.find((f) => f.start === fromHash);
   if (flowFromHash) activeFlow = flowFromHash.n;
+  // Phase 2: pick up saved progress (localStorage), if any
+  const saved = X ? X.init(api()) : null;
+  if (saved) { state = Object.assign({}, D.defaults, saved.state); if (!flowFromHash && saved.flow) activeFlow = saved.flow; }
+  setTheme(!!state[DARK]);
   fit();
-  show(fromHash || 'Dashboard', null);
+  show(fromHash || (saved && saved.screen) || 'Dashboard', null);
+
+  // What Phase 2 may use
+  function api() {
+    return {
+      get state() { return state; }, get screen() { return current; }, get flow() { return activeFlow; },
+      show: (n) => show(n, null), refresh, applyBindings: () => screenEl && applyBindings(screenEl), tap, hydrate: hydrateIcons,
+      resetData: () => { state = Object.assign({}, D.defaults); setTheme(false); },
+    };
+  }
 
   // Exposed for automated tests only
   window.__SA = { get state() { return state; }, get screen() { return current; }, restart, names: D.names };

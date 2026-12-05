@@ -22,7 +22,12 @@ const current = (page) => page.evaluate(() => window.__SA.screen);
 async function on(page, name) { await expect.poll(() => current(page)).toBe(name); }
 async function see(page, ...texts) { for (const t of texts) await expect(screen(page).getByText(t, { exact: false }).filter({ visible: true }).first()).toBeVisible(); }
 async function notSee(page, ...texts) { for (const t of texts) await expect(screen(page).getByText(t, { exact: false }).filter({ visible: true })).toHaveCount(0); }
-async function start(page, screenSlug) { await page.goto('./?t=' + Date.now() + '#/' + screenSlug); await on(page, await page.evaluate(() => window.__SA.screen)); }
+/** Open a screen with fresh sample data (Phase 2 saves progress in localStorage, so clear it first). */
+async function start(page, screenSlug) {
+  if (page.url().startsWith('http')) await page.evaluate(() => localStorage.clear());
+  await page.goto('./?t=' + Date.now() + '#/' + screenSlug);
+  await on(page, await page.evaluate(() => window.__SA.screen));
+}
 const nav = (page, item) => tap(page, item, { exact: true });
 
 module.exports = { tap, on, see, notSee, start, nav, current, screen };
