@@ -213,6 +213,7 @@
       else if (kind === 'day') { m.day = +arg; api.refresh(); }
       else if (kind === 'edit') { openEditor(arg); }
       else if (kind === 'reset') resetAll();
+      else if (kind === 'mode') window.SA_SET_MODE('real', '#/home');
       return true;
     }
     if (id === T.enterManually) {
@@ -586,6 +587,7 @@
     c.appendChild(gen('<div class="kk2h2s4"><p class="t k15lb4cl">Sample data</p></div>'));
     const row = gen('<button class="k1wi0h3g" data-tap="p2:reset"><p class="t kywqihz">↺</p><div class="k1okx6s4"><p class="t kkrfnjg">Reset sample data</p><p class="t kaae39n">Progress is saved on this device</p></div></button>');
     c.appendChild(row);
+    if (window.SA_SET_MODE) c.appendChild(gen('<button class="k1wi0h3g" data-tap="p2:mode"><p class="t kywqihz">←</p><div class="k1okx6s4"><p class="t kkrfnjg">Back to my plan</p><p class="t kaae39n">Leave the demo · your own courses and tasks</p></div></button>'));
   }
 
   /* Item 5: dictation with the Web Speech API, falling back to Figma's fixed transcript */

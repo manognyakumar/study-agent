@@ -16,6 +16,7 @@
  */
 (function () {
   'use strict';
+  if (window.SA_MODE === 'real') return;   // "My plan" mode runs js/real.js instead
   const D = window.SA_DATA;
   const X = window.SA_EXT || null;
   const FLOWS = [
@@ -211,6 +212,13 @@
     flowList.querySelectorAll('.flow').forEach((b) => b.setAttribute('aria-current', String(+b.dataset.flow === activeFlow)));
   }
   document.getElementById('restart').addEventListener('click', () => restart(flowStartFor()));
+  // Leave the demo for the real app ("My plan", js/real.js)
+  if (window.SA_SET_MODE) {
+    const mine = document.createElement('button');
+    mine.type = 'button'; mine.className = 'reset-data back-to-plan'; mine.textContent = '← Back to my plan';
+    mine.addEventListener('click', () => window.SA_SET_MODE('real', '#/home'));
+    document.querySelector('.panel-head').after(mine);
+  }
 
   /* ---------- fit the 402×874 frame to the viewport ---------- */
   const device = document.getElementById('device');

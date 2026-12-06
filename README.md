@@ -4,7 +4,18 @@ Live: **https://manognyakumar.github.io/study-agent/**
 
 A web version of the Study Agent Hi-fi v2 prototype (ISTE.260.600, Group 6). It has the same 24 screens, the same tap logic and the same sample data as the Figma file, but runs as a normal web page that works on a laptop and on a phone.
 
-## Using it
+## Two modes
+- **My plan** (the default): the working app. Add your own courses and tasks on real dates; everything is saved in this browser.
+  - Courses and tasks: add, edit, delete (with Undo), any number of them.
+  - Kanban: drag cards between columns, or use Move / Mark done / Reopen.
+  - Timetable: each task's hours are spread over the days before it's due, up to your daily study hours (Settings). Over-capacity days and deadlines that won't fit are flagged.
+  - Academic health: worked out the way the Figma "How it works" card says (done or fully scheduled by the deadline = 100%; overdue = 0).
+  - Dictate a task (Web Speech API in Chrome/Safari; typing is the fallback), reminders while the app is open, dark mode, backup export/import, erase.
+  - Installable from the browser (Add to Home Screen) and works offline after the first visit.
+- **Demo**: the Figma prototype with the Oct 26, 2026 sample week and the 5 flows below. Gmail, myCourses, syllabus and document import only exist here.
+- Switch with the panel on a laptop, or in Settings on a phone (**Open the demo** / **Back to my plan**). Links: `…/study-agent/?mode=demo`, `…/study-agent/?mode=real`. Each mode keeps its own saved data.
+
+## Using the demo
 - **Laptop:** the phone is shown in the middle. The panel on the left starts any of the 5 flows. Each flow button resets the sample data, and so does **Restart flow** (or press `R`).
 - **Phone:** open the link and the app fills the screen.
 - Clicking an empty area briefly highlights everything you can tap, the same way Figma's prototype view does.
