@@ -1005,8 +1005,12 @@
     M.tasks.filter((t) => pending(t) && t.due && diff(t0, t.due) >= 0 && diff(t0, t.due) <= n).forEach((t) => {
       const k = `${t.id}@${t.due}@${t0}`;
       if (M.notified[k]) return;
-      try { new Notification('Study Agent', { body: `${t.title} is due ${rel(t.due).toLowerCase()}`, tag: k }); } catch (e) { return; }
+      const body = `${t.title} is due ${rel(t.due).toLowerCase()}`;
       M.notified[k] = 1; changed = true;
+      // Android Chrome only shows notifications through the service worker; elsewhere the constructor works
+      const viaSW = () => navigator.serviceWorker.getRegistration().then((r) => { if (r) return r.showNotification('Study Agent', { body, tag: k, icon: 'icon-192.png' }); throw new Error('no sw'); });
+      const direct = () => { try { new Notification('Study Agent', { body, tag: k, icon: 'icon-192.png' }); } catch (e) { delete M.notified[k]; save(); } };
+      if ('serviceWorker' in navigator) viaSW().catch(direct); else direct();
     });
     if (changed) save();
   }
@@ -1050,7 +1054,10 @@
     FLOWS.forEach(([name, start], i) => {
       const li = document.createElement('li');
       li.innerHTML = `<button type="button" class="flow"><span class="flow-n">${i + 1}</span><span class="flow-t"><strong>${esc(name)}</strong><small>Demo · starts on ${esc(start)}</small></span></button>`;
-      li.firstChild.addEventListener('click', () => window.SA_SET_MODE('demo', '#/' + slug(start)));
+      li.firstChild.addEventListener('click', () => {
+        try { localStorage.removeItem('study-agent/phase2/v1'); } catch (e) { /* storage blocked */ }   // flows start from the sample data, as in the demo
+        window.SA_SET_MODE('demo', '#/' + slug(start));
+      });
       flows.appendChild(li);
     });
     panel.querySelector('.panel-label').textContent = 'Demo flows (sample week)';
@@ -1069,9 +1076,12 @@
   }
 
   /* ================= boot ================= */
-  if ('serviceWorker' in navigator && location.protocol === 'https:' && !navigator.webdriver) {
+  const secure = location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if ('serviceWorker' in navigator && secure && (!navigator.webdriver || QS.get('sw') === '1')) {
     navigator.serviceWorker.register('sw.js').catch(() => { /* offline support is optional */ });
   }
+  // Ask the browser not to clear this site's storage on its own (Safari can, after 7 days without a visit)
+  if (M.tasks.length && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   setTheme();
   buildPanel();
   fit();

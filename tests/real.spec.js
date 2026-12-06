@@ -480,6 +480,55 @@ test.describe('Demo and My plan side by side', () => {
     await see(page, 'HW3 Prototyping');
   });
 
+  test('old links to demo screens still open the demo', async ({ page }) => {
+    await page.goto('./');
+    await page.evaluate(() => localStorage.clear());
+    await page.goto('./#/plan-hub');
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => window.SA_MODE)).toBe('demo');
+    await expect.poll(() => page.evaluate(() => window.__SA.screen)).toBe('Plan Hub');
+    await see(page, 'Monday, October 26');
+  });
+
+  test('panel flow buttons open the demo with fresh sample data', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'the panel is hidden on phones');
+    await open(page, 'home', SAMPLE());
+    await page.evaluate(() => localStorage.setItem('study-agent/phase2/v1', JSON.stringify({ v: 1, state: {}, m: { cols: { reading: 'done' } }, screen: 'Plan Hub', flow: 1 })));
+    await page.getByRole('button', { name: /Replan the week/ }).click();
+    await expect.poll(() => page.evaluate(() => window.SA_MODE)).toBe('demo');
+    await expect.poll(() => page.evaluate(() => window.__SA.screen)).toBe('Course details');
+    expect(await page.evaluate(() => window.SA_P2.model.cols)).toEqual({});
+    await page.getByRole('button', { name: 'Back to my plan' }).click();
+    await expect.poll(() => page.evaluate(() => window.SA_MODE)).toBe('real');
+    await see(page, 'HW3 Prototyping');
+  });
+
+  test('opens offline after the first visit (service worker)', async ({ page, context }) => {
+    await page.goto(`./?mode=real&sw=1&today=${TODAY}#/home`);
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.reload();   // now controlled by the worker
+    await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+    await context.setOffline(true);
+    await page.reload();
+    await on(page, 'Dashboard');
+    await see(page, 'Monday, December 7');
+    await context.setOffline(false);
+  });
+
+  test('reminders show a system notification when allowed', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__shown = [];
+      window.Notification = class { constructor(t, o) { window.__shown.push(o.body); } static get permission() { return 'granted'; } static requestPermission() { return Promise.resolve('granted'); } };
+      if (navigator.serviceWorker) navigator.serviceWorker.getRegistration = () => Promise.resolve(undefined);
+    });
+    const d = SAMPLE(); d.tasks.push({ id: 't9', title: 'Essay', course: 'c1', due: '2026-12-08', hours: 1, col: 'todo', created: 9 });
+    await open(page, 'home', d);
+    await expect.poll(() => page.evaluate(() => window.__shown)).toEqual(['Essay is due tomorrow']);
+    await page.reload();   // once per task per day
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => window.__shown)).toEqual([]);
+  });
+
   test('browser Back and Forward move between screens', async ({ page }) => {
     await open(page, 'home', SAMPLE());
     await nav(page, 'Plan'); await tap(page, 'Math Quiz, MATH 101');
@@ -492,6 +541,30 @@ test.describe('Demo and My plan side by side', () => {
 
 /* ---------- audits: nothing dead, nothing broken ---------- */
 const ROUTES = ['home', 'health', 'course/c1', 'course/c3', 'course-edit/c1', 'course-edit/new', 'board', 'time', 'task/t1', 'task/t3', 'task/t4', 'task-edit/t1', 'task-edit/new', 'add', 'listen', 'settings'];
+
+// What a tap can change: the screen, the URL, the saved data, or what's on screen. Icons get fresh SVG ids on
+// every render and the status-bar clock ticks, so those are taken out before comparing.
+const snap = (page) => page.evaluate(() => {
+  const st = document.getElementById('stage').cloneNode(true);
+  st.querySelectorAll('.r-clock').forEach((n) => { n.textContent = ''; });
+  return { s: window.__SA && window.__SA.screen, h: location.href, m: JSON.stringify(window.__SA && window.__SA.model),
+    d: st.innerHTML.replace(/\br\d+_/g, '') };
+});
+
+test('the crawler notices a control that does nothing', async ({ page }) => {
+  await open(page, 'home', SAMPLE());
+  const before = await snap(page);
+  await page.evaluate(() => { const b = document.createElement('button'); b.dataset.tap = 'r:act:nothing'; b.textContent = 'x'; document.querySelector('#stage .r-body').appendChild(b); });
+  const mid = await snap(page);
+  await page.locator('[data-tap="r:act:nothing"]').click();
+  await page.waitForTimeout(80);
+  expect(await snap(page)).toEqual(mid);
+  // and a real re-render with no change also compares equal
+  await page.evaluate(() => window.dispatchEvent(new PopStateEvent('popstate')));
+  await page.waitForTimeout(50);
+  const again = await snap(page);
+  expect(again.d).toEqual(before.d);
+});
 
 test('every control on every screen does something (dead-tap crawler)', async ({ page }) => {
   test.setTimeout(240000);
@@ -507,13 +580,13 @@ test('every control on every screen does something (dead-tap crawler)', async ({
       const el = page.locator('#stage .screen [data-tap]').nth(i);
       if (!(await el.isVisible()) || (await el.isDisabled())) continue;
       const label = ((await el.innerText()) || (await el.getAttribute('aria-label')) || '').trim().slice(0, 40);
-      const before = await page.evaluate(() => ({ s: window.__SA && window.__SA.screen, h: location.href, m: JSON.stringify(window.__SA && window.__SA.model), d: document.getElementById('stage').innerHTML }));
+      const before = await snap(page);
       let chooser = false;
       page.once('filechooser', () => { chooser = true; });
       const dl = page.waitForEvent('download', { timeout: 800 }).then(() => true).catch(() => false);
       await el.click();
       await page.waitForTimeout(80);
-      const after = await page.evaluate(() => ({ s: window.__SA && window.__SA.screen, h: location.href, m: JSON.stringify(window.__SA && window.__SA.model), d: document.getElementById('stage').innerHTML }));
+      const after = await snap(page);
       const downloaded = label.startsWith('Export') ? await dl : false;
       const changed = chooser || downloaded || before.s !== after.s || before.h !== after.h || before.m !== after.m || before.d !== after.d;
       checked++;
