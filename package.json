@@ -4,7 +4,6 @@
   "description": "Interactive web prototype of Study Agent (ISTE.260.600 Group 6), built from the Figma Hi-fi v2 page.",
   "scripts": {
     "serve": "python3 tools/serve.py 8080",
-    "build:data": "python3 tools/build_data.py",
     "test": "playwright test"
   },
   "devDependencies": {

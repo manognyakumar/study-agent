@@ -3,40 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Study Agent · Interactive prototype</title>
-  <meta name="description" content="Interactive prototype of Study Agent, an AI-assisted academic planner (ISTE.260.600, Group 6).">
+  <title>Study Agent</title>
+  <meta name="description" content="Study Agent: plan your coursework. Courses, tasks, a Kanban board, a study timetable and academic health, saved on your device.">
   <meta name="theme-color" content="#f6f3e9">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Study Agent">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/app.css">
-  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/figma.css">
+  <link rel="stylesheet" href="css/real.css">
 </head>
 <body>
-  <aside class="panel" aria-label="Prototype controls">
-    <div class="panel-head">
-      <img src="favicon.svg" alt="" width="28" height="28">
-      <div>
-        <h1>Study Agent</h1>
-        <p>Interactive prototype · Hi-fi v2</p>
-      </div>
-    </div>
-    <h2 class="panel-label">Flows</h2>
-    <ol id="flows" class="flows"></ol>
-    <button id="restart" class="restart" type="button">Restart flow <kbd>R</kbd></button>
-    <p class="panel-note">Sample data: today is Monday, October 26, 2026.<br>ISTE.260.600 · Group 6</p>
-  </aside>
-
   <main id="viewer" class="viewer">
     <div id="device" class="device">
       <div id="stage" class="stage"></div>
     </div>
   </main>
+  <noscript>Study Agent needs JavaScript turned on.</noscript>
 
-  <script src="js/data.js"></script>
-  <script src="js/phase2.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/importer.js"></script>
+  <script src="js/real.js"></script>
 </body>
 </html>
