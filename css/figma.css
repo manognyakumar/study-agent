@@ -1,0 +1,36 @@
+/* Styles from the Figma Hi-fi v2 design (header, tab bar, icons, voice panel). */
+.kqrrz20{flex-shrink:0;width:402px;height:73px;background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);position:relative;display:flex;flex-direction:row;padding:0px 19px 0px 19px;justify-content:center;align-items:center;overflow:hidden;}
+.kq072zb{flex-shrink:0;width:91px;height:54px;background:var(--c-indigo);border-radius:12px;position:relative;display:flex;flex-direction:column;gap:4px;justify-content:center;align-items:center;overflow:hidden;}
+.ks8061e{flex-shrink:0;width:22px;height:22px;}
+.k1du07u8{flex-shrink:0;font-size:11px;font-weight:600;color:var(--c-action);white-space:pre;}
+.k1wqfkeo{flex-shrink:0;width:91px;height:54px;border-radius:12px;position:relative;display:flex;flex-direction:column;gap:4px;justify-content:center;align-items:center;overflow:hidden;}
+.kp8rz43{flex-shrink:0;font-size:11px;font-weight:600;color:var(--c-muted);white-space:pre;}
+.krt45jt{width:402px;height:874px;background:var(--c-canvas);border-radius:24px;position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;overflow:hidden;}
+.k1eo1ck6{flex-shrink:0;width:402px;position:relative;display:flex;flex-direction:column;gap:6px;padding:9px 20px 7px 20px;justify-content:flex-start;align-items:flex-start;overflow:hidden;}
+.k5u3xev{flex-shrink:0;width:362px;height:27px;position:relative;display:flex;flex-direction:row;justify-content:space-between;align-items:center;overflow:hidden;}
+.k1lbakzk{flex-shrink:0;font-size:13px;font-weight:600;color:var(--c-ink);white-space:pre;}
+.kv3e4sh{flex-shrink:0;font-size:12px;font-weight:600;color:var(--c-ink);white-space:pre;}
+.k1kdrogi{flex-shrink:0;position:relative;display:flex;flex-direction:row;gap:8px;justify-content:flex-start;align-items:center;overflow:hidden;}
+.k9nk5si{flex-shrink:0;width:25px;height:25px;}
+.ku2075j{flex-shrink:0;font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--c-indigoInk);white-space:pre;}
+.km6xaja{flex-shrink:0;width:362px;font-size:29px;font-weight:700;letter-spacing:-0.7px;color:var(--c-ink);white-space:pre-wrap;}
+.k1xp5coy{flex-shrink:0;width:362px;font-size:12px;font-weight:500;color:var(--c-muted);white-space:pre-wrap;}
+.k1puyaps{flex-shrink:0;width:330px;height:75px;}
+.kilg0f2{flex-shrink:0;position:relative;display:flex;flex-direction:row;gap:4px;justify-content:flex-start;align-items:center;overflow:hidden;}
+.k1jzz64e{flex-shrink:0;width:362px;background:var(--c-danger);border-radius:16px;position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 14px 14px 14px;justify-content:flex-start;align-items:flex-start;overflow:hidden;}
+.keehqey{flex-shrink:0;width:330px;font-size:14px;font-weight:600;color:var(--c-dangerInk);white-space:pre-wrap;}
+.k1xeqy3j{flex-shrink:0;width:330px;font-size:12px;font-weight:500;color:var(--c-dangerInk);white-space:pre-wrap;}
+.k149kqdk{flex-shrink:0;width:362px;background:var(--c-violet);border-radius:16px;position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 14px 14px 14px;justify-content:flex-start;align-items:flex-start;overflow:hidden;}
+.kqmlepz{flex-shrink:0;width:4px;height:8px;background:var(--c-action);border-radius:2px;}
+.k1n2cyk8{flex-shrink:0;width:4px;height:16px;background:var(--c-action);border-radius:2px;}
+.kzyizdn{flex-shrink:0;width:4px;height:26px;background:var(--c-action);border-radius:2px;}
+.ks2g0sa{flex-shrink:0;width:4px;height:14px;background:var(--c-action);border-radius:2px;}
+.k18ft932{flex-shrink:0;width:4px;height:32px;background:var(--c-action);border-radius:2px;}
+.k1enhvof{flex-shrink:0;width:4px;height:22px;background:var(--c-action);border-radius:2px;}
+.k16rex32{flex-shrink:0;width:4px;height:10px;background:var(--c-action);border-radius:2px;}
+.k11lt6z9{flex-shrink:0;width:4px;height:28px;background:var(--c-action);border-radius:2px;}
+.ktqucsa{flex-shrink:0;width:4px;height:36px;background:var(--c-action);border-radius:2px;}
+.kafr53x{flex-shrink:0;width:4px;height:20px;background:var(--c-action);border-radius:2px;}
+.k12w0ev0{flex-shrink:0;width:4px;height:30px;background:var(--c-action);border-radius:2px;}
+.k2q7svw{flex-shrink:0;width:4px;height:12px;background:var(--c-action);border-radius:2px;}
+.k1urwas9{flex-shrink:0;width:4px;height:24px;background:var(--c-action);border-radius:2px;}

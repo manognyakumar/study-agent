@@ -1,20 +1,20 @@
-/* Study Agent · "My plan" mode: the real app.
+/* Study Agent: the app.
  *
- * The demo (js/app.js + js/phase2.js) replays the Figma prototype on the Oct 26, 2026 sample week.
- * This file is the working app: your own courses and tasks, on today's real date, saved on this device.
+ * Your own courses and tasks, on today's real date, saved on this device.
  *   - courses and tasks: add, edit, delete, any number of them
  *   - Kanban with drag and drop, task details, mark done / reopen
  *   - a planner that spreads each task's hours over the days before it is due (daily study hours from Settings)
  *   - academic health worked out the way the Figma "How it works" card describes it
  *   - dictation (Web Speech API) with typing as the fallback
  *   - reminders while the app is open, dark mode, backup export / import, erase
- * Gmail, myCourses and file import stay demo-only: they open the sample week (the user's decision).
- * The look comes from the Figma export: header, tab bar, icons and colour tokens.
+ *   - import from a syllabus or document (PDF, Word, text), a calendar file (.ics, e.g. from myCourses)
+ *     or a pasted email; you review what was found, including changed due dates, before it's saved
+ * The look comes from the Figma Hi-fi v2 design: header, tab bar, icons and colour tokens.
  */
 (function () {
   'use strict';
-  if (window.SA_MODE !== 'real') return;
-  const D = window.SA_DATA;
+  const D = window.SA_ASSETS;
+  const IMP = window.SA_IMPORT;
   const KEY = 'study-agent/real/v1';
   const stage = document.getElementById('stage');
   const QS = new URLSearchParams(location.search);
@@ -209,6 +209,7 @@
   const SCREENS = {
     home: 'Dashboard', health: 'Academic Health', course: 'Course details', 'course-edit': 'Edit course', board: 'Plan Hub',
     time: 'Timetable', task: 'Task details', 'task-edit': 'Edit task', add: 'Add task', listen: 'Listening', settings: 'Settings',
+    import: 'Import', 'import-review': 'Review import',
   };
   let route = { name: 'home', arg: null };
   let screenName = 'Dashboard';
@@ -225,7 +226,7 @@
   window.addEventListener('hashchange', () => { const r = readHash(); if (r.name !== route.name || r.arg !== route.arg) { route = r; onRoute(); render(true); } });
 
   // Per-screen state that starts fresh when you arrive
-  const ui = { draft: null, cdraft: null, errs: {}, day: null, sheet: null, speech: null, typed: '', listenErr: '', returnTo: null };
+  const ui = { draft: null, cdraft: null, errs: {}, day: null, sheet: null, speech: null, typed: '', listenErr: '', returnTo: null, imp: null, paste: '', impErr: '' };
   function onRoute() {
     stopSpeech();
     ui.errs = {};
@@ -240,6 +241,7 @@
       }
     } else ui.cdraft = null;
     if (route.name === 'listen') { ui.typed = ''; ui.listenErr = ''; }
+    if (route.name === 'import') ui.impErr = '';
     if (route.name !== 'time') ui.day = null;
   }
   function newDraft(extra) {
@@ -253,7 +255,7 @@
     ['home', 'Home', 'vvpuoj3', 'vfluvln'], ['board', 'Plan', 'vrzao7d', 'vpeaxfy'],
     ['add', 'Add', 'v3lnl5l', 'v8tf5vb'], ['settings', 'Settings', 'v47x8oh', 'v17e0soh'],
   ];
-  const TAB_OF = { home: 'home', health: 'home', course: 'home', 'course-edit': 'home', board: 'board', time: 'board', task: 'board', 'task-edit': 'add', add: 'add', listen: 'add', settings: 'settings' };
+  const TAB_OF = { home: 'home', health: 'home', course: 'home', 'course-edit': 'home', board: 'board', time: 'board', task: 'board', 'task-edit': 'add', add: 'add', listen: 'add', settings: 'settings', import: 'add', 'import-review': 'add' };
   function nowClock() { const d = new Date(); return `${((d.getHours() + 11) % 12) + 1}:${pad(d.getMinutes())}`; }
   function tabbar(active) {
     return '<nav class="kqrrz20" aria-label="Main">' + TABS.map(([r, label, on, off]) => (r === active
@@ -308,10 +310,10 @@
       b += `<div class="r-panel is-plain r-empty"><p class="r-emoji" aria-hidden="true">📚</p><h3>No courses yet</h3>
         <p class="r-muted">Add your courses, then your assignments. Study Agent plans your week around their due dates.</p></div>`;
       b += btn('Add a course', 'r:go:course-edit/new');
-      b += btn('Try the demo (sample week)', 'r:act:demo:', 'secondary');
+      b += btn('Import a syllabus or calendar', 'r:go:import', 'secondary');
     } else {
       b += btn('Add a task', 'r:act:newtask:', 'primary');
-      b += btn('Upload syllabus (demo)', 'r:act:demo:syllabus-picker', 'secondary');
+      b += btn('Upload syllabus', 'r:act:pick:doc', 'secondary');
     }
     return shell('Dashboard', long(t0), 'home', b);
   };
@@ -530,16 +532,65 @@
     b += btn('Dictate task', 'r:go:listen');
     b += btn('Enter manually', 'r:act:newtask:', 'secondary');
     b += btn('Add a course', 'r:go:course-edit/new', 'plain');
-    b += head('Import (demo only)');
-    b += '<p class="r-muted">These open the sample week, because connecting real accounts isn’t part of this prototype.</p>';
-    b += btn('Upload document (demo)', 'r:act:demo:document-picker', 'plain');
-    b += btn('Detected deadlines from myCourses (demo)', 'r:act:demo:add-deadlines', 'plain');
+    b += head('Import');
+    b += btn('Upload a syllabus or document', 'r:act:pick:doc', 'plain');
+    b += btn('Import a myCourses calendar (.ics)', 'r:act:pick:ics', 'plain');
+    b += btn('Paste an email', 'r:go:import', 'plain');
     return shell('Add a task', 'Add · Capture a task', 'add', b);
+  };
+
+  /* ---------- import: files, calendars and emails ---------- */
+  RENDER.import = () => {
+    let b = '<div class="r-panel is-violet"><h3>Import deadlines</h3><p>Study Agent reads the file on this device and shows you what it found before anything is added.</p></div>';
+    b += head('From a file');
+    b += btn('Upload a syllabus or document', 'r:act:pick:doc');
+    b += '<p class="r-muted">PDF, Word (.docx) or text. Lines with a date become tasks.</p>';
+    b += btn('Import a myCourses calendar (.ics)', 'r:act:pick:ics', 'secondary');
+    b += '<p class="r-muted">In myCourses, open Calendar and export or subscribe to it to get an .ics file. Calendar files from Google, Outlook or Apple work too.</p>';
+    b += head('From an email');
+    b += `<form class="r-form r-ui" data-form="paste" novalidate><label class="r-field"><span>Paste an email from your instructor</span>
+      <textarea class="r-input" name="paste" rows="5" maxlength="20000" placeholder="e.g. The due date for Lab Report 2 has been moved from Nov 12 to Nov 10."${ui.impErr ? ' aria-invalid="true" aria-describedby="err-paste"' : ''}>${esc(ui.paste)}</textarea>
+      ${ui.impErr ? `<span class="r-err" id="err-paste" role="alert">${esc(ui.impErr)}</span>` : ''}</label>
+      <button type="submit" class="r-btn is-primary" data-tap="r:act:paste">Find deadlines</button></form>`;
+    b += btn('Cancel', 'r:act:back:add', 'plain');
+    return shell('Import', 'Add · Syllabus, calendar or email', 'add', b);
+  };
+
+  RENDER['import-review'] = () => {
+    const I = ui.imp;
+    if (!I) return notFound('Nothing to review. Import a file or an email first.', 'r:go:import', 'Import');
+    const n = I.items.length; const sel = I.items.filter((x) => x.sel);
+    const codes = [...new Set(I.items.map((x) => x.course).filter((c) => c.startsWith('new:')))];
+    const courseOpts = (v) => M.courses.map((c) => `<option value="${c.id}"${v === c.id ? ' selected' : ''}>${esc(c.code)}</option>`).join('')
+      + codes.map((c) => `<option value="${esc(c)}"${v === c ? ' selected' : ''}>New: ${esc(c.slice(4))}</option>`).join('')
+      + `<option value=""${!v ? ' selected' : ''}>No course</option>`;
+    const HOURS = [0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10];
+    let b = `<div class="r-panel is-teal"><p class="r-strong">${n ? `Found ${n} item${n === 1 ? '' : 's'}` : 'Nothing with a date was found'}</p>
+      <p class="r-sm">${n ? 'Tick what to save. You can fix titles, dates, hours and courses first.' : 'Try another file, or add the task yourself.'}</p></div>`;
+    if (!n) { b += btn('Add a task manually', 'r:act:newtask:'); b += btn('Back', 'r:go:import', 'plain'); return shell('Review import', I.name, 'add', b); }
+    if (codes.length) b += `<p class="r-muted">${codes.map((c) => c.slice(4)).join(', ')} ${codes.length === 1 ? 'isn’t' : 'aren’t'} in your courses yet, so ${codes.length === 1 ? 'it' : 'they'}’ll be added.</p>`;
+    b += `<form class="r-form r-ui" data-form="imp" novalidate style="gap:8px">`;
+    I.items.forEach((x, i) => {
+      const note = x.kind === 'update' ? `Changes the due date of “${esc(task(x.match) ? task(x.match).title : x.title)}”: ${esc(short(x.old))} → ${esc(short(x.due))}`
+        : x.kind === 'same' ? 'Already in your plan' : x.skip ? (x.due < today() ? 'This date has passed, so it isn’t ticked' : 'Looks like a break or a note, so it isn’t ticked') : '';
+      b += `<div class="r-panel is-plain r-imp" style="padding:10px 12px;gap:6px">
+        <div style="display:flex;gap:8px;align-items:center"><button type="button" class="r-box" data-tap="r:act:imp-toggle:${i}" role="checkbox" aria-checked="${x.sel}" aria-label="${x.kind === 'update' ? 'Update' : 'Add'} ${esc(x.title)}">${x.sel ? '☑' : '☐'}</button>
+          <input class="r-input" style="min-height:38px;font-size:14px;font-weight:600" name="title" data-i="${i}" maxlength="80" value="${esc(x.title)}" aria-label="Title"${x.kind === 'update' ? ' readonly' : ''}></div>
+        <div style="display:flex;gap:6px"><input class="r-input" style="min-height:38px;font-size:14px;flex:1.3" type="date" name="due" data-i="${i}" value="${esc(x.due)}" aria-label="Due date for ${esc(x.title)}">
+          ${x.kind === 'new' ? `<select class="r-input" style="min-height:38px;font-size:14px;flex:1" name="hours" data-i="${i}" aria-label="Hours for ${esc(x.title)}">${HOURS.map((h) => `<option value="${h}"${x.hours === h ? ' selected' : ''}>${hoursShort(h)}</option>`).join('')}</select>
+          <select class="r-input" style="min-height:38px;font-size:14px;flex:1.2" name="course" data-i="${i}" aria-label="Course for ${esc(x.title)}">${courseOpts(x.course)}</select>` : ''}</div>
+        ${note ? `<p class="r-sm" style="color:${x.kind === 'update' ? 'var(--c-violetInk)' : 'var(--c-muted)'}">${note}</p>` : ''}</div>`;
+    });
+    const nNew = sel.filter((x) => x.kind === 'new').length, nUpd = sel.filter((x) => x.kind === 'update').length;
+    const label = !sel.length ? 'Nothing selected' : [nNew ? `Add ${nNew}` : '', nUpd ? `update ${nUpd}` : ''].filter(Boolean).join(', ').replace(/^u/, 'U') || 'Done';
+    b += `<button type="submit" class="r-btn is-primary" data-tap="r:act:imp-apply"${sel.length ? '' : ' disabled'}>${esc(label)}</button></form>`;
+    b += btn('Cancel', 'r:act:imp-cancel', 'plain');
+    return shell('Review import', I.name, 'add', b);
   };
 
   RENDER.listen = () => {
     const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const wave = (D.screens.Listening.match(/<div class="kilg0f2">.*?<\/div><\/div>(?=<p)/) || [''])[0];
+    const wave = D.wave;
     let b = '';
     if (Rec && !ui.listenErr) {
       b += `<div class="k1jzz64e"><p class="t keehqey r-status">● Starting the microphone…</p><p class="t k1xeqy3j">Speak the assignment details. Try: “Read chapter 5 for ${esc(M.courses[0] ? M.courses[0].code : 'MATH 101')} by Friday, about an hour and a half.”</p></div>`;
@@ -578,10 +629,10 @@
     b += row('⇧', 'Import backup', 'Replace this plan with a backup file', 'r:act:import');
     b += row('⌫', 'Erase all data', 'Start again with an empty plan', 'r:act:erase');
     b += '<input type="file" accept="application/json,.json" class="r-sr r-ui" id="r-import" tabindex="-1" aria-hidden="true">';
-    b += head('Demo');
-    b += row('▶', 'Open the demo', 'Sample week of Oct 26, 2026 and the Figma flows', 'r:act:demo:');
-    b += row('↗', 'myCourses', 'Demo only · opens the sample week', 'r:act:demo:link-mycourses');
-    b += row('↗', 'Gmail', 'Demo only · opens the sample week', 'r:act:demo:link-gmail');
+    b += head('Import deadlines');
+    b += row('📄', 'Syllabus or document', 'PDF, Word or text file', 'r:act:pick:doc');
+    b += row('📅', 'myCourses calendar', 'Import an .ics calendar file', 'r:act:pick:ics');
+    b += row('✉', 'Instructor email', 'Paste it to find new or changed deadlines', 'r:go:import');
     b += '<p class="r-muted" style="padding:6px 2px">Saved on this device only. Nothing is sent anywhere.</p>';
     return shell('Settings', 'Preferences and your data', 'settings', b);
   };
@@ -625,7 +676,6 @@
     else if (newScreen && document.activeElement && (document.activeElement === document.body || !document.activeElement.isConnected || stage.contains(document.activeElement))) {
       root.querySelector('h1').setAttribute('tabindex', '-1'); root.querySelector('h1').focus({ preventScroll: true });
     }
-    markPanel();
   }
 
   /* ================= forms ================= */
@@ -635,12 +685,21 @@
       f.addEventListener('input', (e) => { if (e.target.tagName !== 'SELECT') readForm(f, e.target); });
       f.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') readForm(f, e.target); });
     });
-    const autofocus = root.querySelector('form[data-form] input[name="title"], form[data-form] input[name="code"], form[data-form] textarea[name="typed"]');
+    const autofocus = root.querySelector('form[data-form="task"] input[name="title"], form[data-form] input[name="code"], form[data-form] textarea[name="typed"]');
     if (autofocus && !autofocus.value && !matchMedia('(hover: none)').matches) setTimeout(() => autofocus.isConnected && autofocus.focus(), 0);
   }
   function readForm(f, el) {
     const kind = f.dataset.form;
     if (kind === 'typed') { ui.typed = el.value; return; }
+    if (kind === 'paste') { ui.paste = el.value; if (ui.impErr) { ui.impErr = ''; el.removeAttribute('aria-invalid'); const m = f.querySelector('#err-paste'); if (m) m.remove(); } return; }
+    if (kind === 'imp') {
+      const x = ui.imp && ui.imp.items[+el.dataset.i]; if (!x) return;
+      if (el.name === 'hours') x.hours = parseFloat(el.value) || 1;
+      else if (el.name === 'due') { if (isDate(el.value)) x.due = el.value; }
+      else x[el.name] = el.value;
+      if (el.name === 'due' && x.kind !== 'new') { x.kind = x.due === x.old ? 'same' : 'update'; if (x.kind === 'same') x.sel = false; render(); }
+      return;
+    }
     const d = kind === 'task' ? ui.draft : ui.cdraft;
     if (!d || !el.name) return;
     if (kind === 'task' && el.name === 'course' && el.value === '__new') {
@@ -760,7 +819,17 @@
       case 'erase': confirmSheet('Erase all data?', 'Every course and task on this device will be deleted. Export a backup first if you want to keep them.', 'Erase everything', () => {
         const keep = { dark: M.settings.dark }; M = blank(); M.settings.dark = keep.dark; save(); go('home', true); toast('All data erased');
       }); break;
-      case 'demo': openDemo(arg); break;
+      case 'pick': pickFile(arg); break;
+      case 'paste': {
+        const text = String(ui.paste || '').trim();
+        if (!text) { ui.impErr = 'Paste the email text first.'; render(); break; }
+        const found = IMP.findItems(text, today());
+        if (!found.length) { ui.impErr = 'No dates were found in that text.'; render(); break; }
+        review(found, 'Pasted email'); break;
+      }
+      case 'imp-toggle': { const x = ui.imp && ui.imp.items[+arg]; if (x) { x.sel = !x.sel; render(); } break; }
+      case 'imp-apply': applyImport(); break;
+      case 'imp-cancel': ui.imp = null; go('import', true); break;
       case 'sheet-ok': { const f = ui.sheet && ui.sheet.ok; closeSheet(); if (f) f(); break; }
       case 'sheet-cancel': closeSheet(); break;
       case 'toast': { const f = toastAction; hideToast(); if (f) f(); break; }
@@ -773,17 +842,79 @@
     toast(left ? `Done: ${t.title}` : 'Done. All caught up this week!', 'Undo', () => { setCol(t, 'progress'); render(); });
   }
 
-  const DEMO_WHAT = {
-    '': ['Open the demo?', 'The demo shows the sample week of Oct 26, 2026 with the Figma flows.'],
-    'syllabus-picker': ['Syllabus import is demo-only', 'Reading a real syllabus isn’t part of this prototype. The demo shows how it works with a sample syllabus.'],
-    'document-picker': ['Document upload is demo-only', 'Reading real files isn’t part of this prototype. The demo shows how it works with a sample document.'],
-    'add-deadlines': ['myCourses import is demo-only', 'Connecting to myCourses isn’t part of this prototype. The demo shows sample detected deadlines.'],
-    'link-mycourses': ['myCourses is demo-only', 'Connecting to myCourses isn’t part of this prototype. The demo shows how linking works.'],
-    'link-gmail': ['Gmail is demo-only', 'Connecting to Gmail isn’t part of this prototype. The demo shows how linking works.'],
-  };
-  function openDemo(slug) {
-    const [title, text] = DEMO_WHAT[slug] || DEMO_WHAT[''];
-    confirmSheet(title, text + ' Your own plan stays saved here. To come back, use Settings → “Back to my plan”.', 'Open the demo', () => window.SA_SET_MODE('demo', slug ? '#/' + slug : '#/dashboard'), 'primary');
+
+  /* ---------- import: reading, matching, saving ---------- */
+  let fileInput = null;
+  function pickFile(kind) {
+    if (!fileInput) {
+      fileInput = document.createElement('input');
+      fileInput.type = 'file'; fileInput.className = 'r-sr'; fileInput.tabIndex = -1; fileInput.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(fileInput);
+    }
+    fileInput.accept = kind === 'ics' ? '.ics,text/calendar' : '.pdf,.docx,.txt,.md,.html,.htm,.ics,application/pdf,text/plain,text/calendar,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+    fileInput.value = '';
+    fileInput.onchange = () => { const f = fileInput.files[0]; if (f) readImport(f); };
+    fileInput.click();
+  }
+  async function readImport(file) {
+    toast(`Reading ${file.name}…`);
+    try {
+      const r = await IMP.readFile(file);
+      const found = r.events ? IMP.fromEvents(r.events, today()) : IMP.findItems(r.text, today());
+      hideToast();
+      review(found, file.name);
+    } catch (e) {
+      toast(e && e.message && !/^[A-Z][a-z]+Error\b/.test(e.message) && e.message.length < 120 ? e.message : 'That file couldn’t be read. Try a PDF, Word, text or .ics file.');
+    }
+  }
+  const normCode = (s) => String(s || '').toUpperCase().replace(/[\s-]+/g, '');
+  // Compare what was found with the plan: new tasks, changed due dates, or already there
+  function review(found, name) {
+    const items = found.map((f) => {
+      const c = f.course ? M.courses.find((x) => normCode(x.code) === normCode(f.course)) : null;
+      let best = null; let score = 0;
+      M.tasks.forEach((t) => {
+        if (f.course && !c) return;                          // a course you don't have yet has no tasks to match
+        if (c && t.course && t.course !== c.id) return;
+        const s2 = IMP.similar(t.title, f.title);
+        if (s2 > score) { score = s2; best = t; }
+      });
+      const match = score >= 0.6 ? best : null;
+      const kind = match ? (match.due === f.due ? 'same' : 'update') : 'new';
+      return { sel: kind !== 'same' && !f.skip, title: f.title, due: f.due, hours: f.hours, course: c ? c.id : f.course ? 'new:' + f.course.trim() : (M.courses.length === 1 ? M.courses[0].id : ''),
+        match: match ? match.id : null, old: match ? match.due : null, kind, skip: f.skip };
+    });
+    ui.imp = { name, items };
+    go('import-review');
+  }
+  function applyImport() {
+    const I = ui.imp; if (!I) return;
+    const picked = I.items.filter((x) => x.sel);
+    if (picked.some((x) => !String(x.title).trim())) { toast('Every ticked item needs a title.'); return; }
+    const made = {};
+    let added = 0; let updated = 0;
+    picked.forEach((x) => {
+      if (x.kind !== 'new') {
+        const t = task(x.match);
+        if (t && x.kind === 'update') { t.due = x.due; if (t.plan && t.plan > t.due) t.plan = null; updated++; }
+        return;
+      }
+      let cid = x.course || null;
+      if (cid && cid.startsWith('new:')) {
+        const code = cid.slice(4);
+        if (!made[code]) {
+          const ex = M.courses.find((c) => normCode(c.code) === normCode(code));
+          made[code] = ex ? ex.id : (() => { const c = { id: uid(), code: code.slice(0, 16), name: '', color: freeColor() }; M.courses.push(c); return c.id; })();
+        }
+        cid = made[code];
+      }
+      M.tasks.push({ id: uid(), title: String(x.title).trim().slice(0, 80), course: course(cid) ? cid : null, due: x.due, hours: clampH(x.hours), col: 'todo', doneOn: null, plan: null, notes: '', created: Date.now() + added });
+      added++;
+    });
+    save();
+    ui.imp = null; ui.paste = '';
+    go('board', true);
+    toast([added ? `Added ${added} task${added === 1 ? '' : 's'}` : '', updated ? `updated ${updated} due date${updated === 1 ? '' : 's'}` : ''].filter(Boolean).join(', ').replace(/^u/, 'U') || 'Nothing changed');
   }
 
   /* ================= sheet + toast ================= */
@@ -1040,41 +1171,6 @@
   }
   window.addEventListener('resize', fit);
 
-  const FLOWS = [
-    ['Confirm deadlines', 'Dashboard'], ['Capture a task', 'Add manual task'], ['Replan the week', 'Course details'],
-    ['Review an email change', 'Settings'], ['First-run setup', 'First-run dashboard'],
-  ];
-  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  function buildPanel() {
-    const panel = document.querySelector('.panel');
-    if (!panel) return;
-    panel.querySelector('.panel-head p').textContent = 'My plan · your own courses and tasks';
-    const flows = document.getElementById('flows');
-    flows.innerHTML = '';
-    FLOWS.forEach(([name, start], i) => {
-      const li = document.createElement('li');
-      li.innerHTML = `<button type="button" class="flow"><span class="flow-n">${i + 1}</span><span class="flow-t"><strong>${esc(name)}</strong><small>Demo · starts on ${esc(start)}</small></span></button>`;
-      li.firstChild.addEventListener('click', () => {
-        try { localStorage.removeItem('study-agent/phase2/v1'); } catch (e) { /* storage blocked */ }   // flows start from the sample data, as in the demo
-        window.SA_SET_MODE('demo', '#/' + slug(start));
-      });
-      flows.appendChild(li);
-    });
-    panel.querySelector('.panel-label').textContent = 'Demo flows (sample week)';
-    const restart = document.getElementById('restart'); if (restart) restart.remove();
-    const mine = document.createElement('div');
-    mine.innerHTML = `<h2 class="panel-label">My plan</h2><p class="panel-sub" style="font-size:12px;color:#4a5768;margin:6px 0 0;line-height:1.5">Your own courses and tasks, on real dates. Saved in this browser.</p>
-      <ul class="flows" style="margin-top:8px">${[['home', 'Dashboard'], ['board', 'Plan Hub'], ['time', 'Timetable'], ['settings', 'Settings']].map(([r, n]) => `<li><button type="button" class="flow" data-go="${r}"><span class="flow-t"><strong>${n}</strong></span></button></li>`).join('')}</ul>`;
-    mine.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
-    panel.querySelector('.panel-head').after(mine);
-    const note = panel.querySelector('.panel-note');
-    if (note) note.innerHTML = 'The demo uses sample data: Monday, October 26, 2026.<br>ISTE.260.600 · Group 6';
-  }
-  function markPanel() {
-    const here = route.name === 'time' ? 'time' : TAB_OF[route.name];
-    document.querySelectorAll('.panel [data-go]').forEach((b) => b.setAttribute('aria-current', String(b.dataset.go === here)));
-  }
-
   /* ================= boot ================= */
   const secure = location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   if ('serviceWorker' in navigator && secure && (!navigator.webdriver || QS.get('sw') === '1')) {
@@ -1082,8 +1178,9 @@
   }
   // Ask the browser not to clear this site's storage on its own (Safari can, after 7 days without a visit)
   if (M.tasks.length && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  // The Figma demo was removed (Dec 2026); clear what it left in this browser
+  try { localStorage.removeItem('study-agent/phase2/v1'); localStorage.removeItem('study-agent/mode'); } catch (e) { /* storage blocked */ }
   setTheme();
-  buildPanel();
   fit();
   route = readHash();
   if (!location.hash) history.replaceState(null, '', '#/home');
@@ -1093,7 +1190,7 @@
 
   // For automated tests
   window.__SA = {
-    mode: 'real', get screen() { return screenName; }, get model() { return M; }, get route() { return route; },
+    get screen() { return screenName; }, get model() { return M; }, get route() { return route; },
     plan, health, parseText, today, KEY,
   };
 })();

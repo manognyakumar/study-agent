@@ -1,4 +1,4 @@
-// "My plan" mode (js/real.js): the real app with your own courses and tasks.
+// Study Agent (js/real.js): your own courses and tasks.
 // Today is pinned with ?today= so dates are predictable: Monday, December 7, 2026.
 const { test, expect } = require('@playwright/test');
 
@@ -29,10 +29,10 @@ const nav = (page, item) => tap(page, item, { exact: true, scope: '#stage nav' }
 const sheetOk = (page) => page.locator('.r-sheet [data-tap="r:sheet-ok"]').click();
 
 async function open(page, hash = 'home', data = null) {
-  await page.goto(`./?mode=real&today=${TODAY}#/${hash}`);
-  await page.evaluate(([k, d]) => { localStorage.clear(); localStorage.setItem('study-agent/mode', 'real'); if (d) localStorage.setItem(k, JSON.stringify(d)); }, [KEY, data]);
+  await page.goto(`./?today=${TODAY}#/${hash}`);
+  await page.evaluate(([k, d]) => { localStorage.clear(); if (d) localStorage.setItem(k, JSON.stringify(d)); }, [KEY, data]);
   await page.reload();
-  await expect.poll(() => page.evaluate(() => window.__SA && window.__SA.mode)).toBe('real');
+  await expect.poll(() => page.evaluate(() => !!(window.__SA && window.__SA.screen))).toBe(true);
 }
 const SAMPLE = () => ({
   v: 1,
@@ -50,10 +50,10 @@ const SAMPLE = () => ({
 });
 
 test.describe('Getting started', () => {
-  test('first open is My plan, empty, on today’s real date', async ({ page }) => {
+  test('first open is an empty plan on today’s real date', async ({ page }) => {
     await open(page);
     await on(page, 'Dashboard');
-    await see(page, 'Monday, December 7', 'No courses yet', 'Add a course', 'Try the demo');
+    await see(page, 'Monday, December 7', 'No courses yet', 'Add a course', 'Import a syllabus or calendar');
     await expect(screen(page).locator('.r-big')).toHaveText('—');
   });
 
@@ -329,7 +329,7 @@ test.describe('Courses', () => {
     for (let i = 0; i < 20; i++) d.courses.push({ id: 'x' + i, code: 'COURSE ' + (300 + i), name: 'A very long course name that goes on and on ' + i, color: i });
     for (let i = 0; i < 60; i++) d.tasks.push({ id: 'y' + i, title: 'Task number ' + i + ' with a really long title that needs to wrap nicely onto more lines', course: 'x' + (i % 20), due: `2026-12-${String(7 + (i % 20)).padStart(2, '0')}`, hours: 1 + (i % 4), col: ['todo', 'progress', 'done'][i % 3], created: 100 + i });
     for (const r of ['home', 'board', 'time', 'settings', 'health', 'course/x1']) {
-      await page.goto(`./?mode=real&today=${TODAY}#/${r}`);
+      await page.goto(`./?today=${TODAY}#/${r}`);
       if (r === 'home') { await page.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [KEY, d]); await page.reload(); }
       // nothing sticks out of the 402 px frame; the content scrolls
       const wide = await page.evaluate(() => {
@@ -456,7 +456,7 @@ test.describe('Settings and data', () => {
   });
 
   test('broken saved data starts empty instead of crashing', async ({ page }) => {
-    await page.goto(`./?mode=real&today=${TODAY}#/home`);
+    await page.goto(`./?today=${TODAY}#/home`);
     await page.evaluate((k) => localStorage.setItem(k, '{not json'), KEY);
     await page.reload();
     await on(page, 'Dashboard');
@@ -464,47 +464,9 @@ test.describe('Settings and data', () => {
   });
 });
 
-test.describe('Demo and My plan side by side', () => {
-  test('demo-only features open the sample week; Back to my plan returns with data intact', async ({ page }) => {
-    await open(page, 'settings', SAMPLE());
-    await tap(page, 'Gmail');
-    await expect(page.locator('.r-sheet')).toContainText('Gmail is demo-only');
-    await sheetOk(page);
-    await expect.poll(() => page.evaluate(() => window.SA_MODE)).toBe('demo');
-    await expect.poll(() => page.evaluate(() => window.__SA.screen)).toBe('Link Gmail');
-    await page.evaluate(() => { location.hash = '#/settings'; });
-    await expect.poll(() => page.evaluate(() => window.__SA.screen)).toBe('Settings');
-    await page.locator('#stage [data-tap="p2:mode"]').click();
-    await expect.poll(() => page.evaluate(() => window.SA_MODE)).toBe('real');
-    await on(page, 'Dashboard');
-    await see(page, 'HW3 Prototyping');
-  });
-
-  test('old links to demo screens still open the demo', async ({ page }) => {
-    await page.goto('./');
-    await page.evaluate(() => localStorage.clear());
-    await page.goto('./#/plan-hub');
-    await page.reload();
-    await expect.poll(() => page.evaluate(() => window.SA_MODE)).toBe('demo');
-    await expect.poll(() => page.evaluate(() => window.__SA.screen)).toBe('Plan Hub');
-    await see(page, 'Monday, October 26');
-  });
-
-  test('panel flow buttons open the demo with fresh sample data', async ({ page, isMobile }) => {
-    test.skip(isMobile, 'the panel is hidden on phones');
-    await open(page, 'home', SAMPLE());
-    await page.evaluate(() => localStorage.setItem('study-agent/phase2/v1', JSON.stringify({ v: 1, state: {}, m: { cols: { reading: 'done' } }, screen: 'Plan Hub', flow: 1 })));
-    await page.getByRole('button', { name: /Replan the week/ }).click();
-    await expect.poll(() => page.evaluate(() => window.SA_MODE)).toBe('demo');
-    await expect.poll(() => page.evaluate(() => window.__SA.screen)).toBe('Course details');
-    expect(await page.evaluate(() => window.SA_P2.model.cols)).toEqual({});
-    await page.getByRole('button', { name: 'Back to my plan' }).click();
-    await expect.poll(() => page.evaluate(() => window.SA_MODE)).toBe('real');
-    await see(page, 'HW3 Prototyping');
-  });
-
+test.describe('App', () => {
   test('opens offline after the first visit (service worker)', async ({ page, context }) => {
-    await page.goto(`./?mode=real&sw=1&today=${TODAY}#/home`);
+    await page.goto(`./?sw=1&today=${TODAY}#/home`);
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.reload();   // now controlled by the worker
     await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
@@ -540,7 +502,7 @@ test.describe('Demo and My plan side by side', () => {
 });
 
 /* ---------- audits: nothing dead, nothing broken ---------- */
-const ROUTES = ['home', 'health', 'course/c1', 'course/c3', 'course-edit/c1', 'course-edit/new', 'board', 'time', 'task/t1', 'task/t3', 'task/t4', 'task-edit/t1', 'task-edit/new', 'add', 'listen', 'settings'];
+const ROUTES = ['home', 'health', 'course/c1', 'course/c3', 'course-edit/c1', 'course-edit/new', 'board', 'time', 'task/t1', 'task/t3', 'task/t4', 'task-edit/t1', 'task-edit/new', 'add', 'listen', 'settings', 'import'];
 
 // What a tap can change: the screen, the URL, the saved data, or what's on screen. Icons get fresh SVG ids on
 // every render and the status-bar clock ticks, so those are taken out before comparing.

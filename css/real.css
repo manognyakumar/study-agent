@@ -203,12 +203,3 @@ textarea.r-input { padding: 10px 12px; min-height: 84px; resize: vertical; line-
   outline: 2px solid #f87847; outline-offset: 2px;
 }
 .r-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-/* ---------- panel (desktop) ---------- */
-.panel .mode-btn {
-  height: 40px; border-radius: 12px; border: 1px solid #ded9cf; background: #fffefa; color: #172233;
-  font: 600 13px 'Inter', sans-serif; cursor: pointer;
-}
-.panel .mode-btn.is-primary { background: #1648ce; color: #fff; border-color: #1648ce; }
-.panel .mode-btn:hover { filter: brightness(0.97); }
-.panel .mode-btn:focus-visible { outline: 2px solid #f87847; outline-offset: 2px; }

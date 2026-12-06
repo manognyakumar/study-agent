@@ -1,8 +1,8 @@
 /* Offline support for Study Agent: network first, so a new deploy shows up right away;
  * the cached copy is used only when the network fails. */
-const CACHE = 'study-agent-v1';
-const FILES = ['./', 'index.html', 'css/tokens.css', 'css/app.css', 'css/screens.css', 'css/real.css',
-  'js/mode.js', 'js/data.js', 'js/phase2.js', 'js/app.js', 'js/real.js', 'favicon.svg', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const CACHE = 'study-agent-v2';
+const FILES = ['./', 'index.html', 'css/tokens.css', 'css/app.css', 'css/figma.css', 'css/real.css',
+  'js/assets.js', 'js/importer.js', 'js/real.js', 'vendor/pdfjs/pdf.min.mjs', 'vendor/pdfjs/pdf.worker.min.mjs', 'favicon.svg', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -10,7 +10,7 @@ self.addEventListener('activate', (e) => {
 // Tapping a reminder opens the app
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
-  e.waitUntil(self.clients.matchAll({ type: 'window' }).then((ws) => (ws[0] ? ws[0].focus() : self.clients.openWindow('./?mode=real#/home'))));
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then((ws) => (ws[0] ? ws[0].focus() : self.clients.openWindow('./#/home'))));
 });
 self.addEventListener('fetch', (e) => {
   const req = e.request;

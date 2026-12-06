@@ -2,7 +2,7 @@
   "name": "Study Agent",
   "short_name": "Study Agent",
   "description": "Plan your coursework: courses, tasks, a Kanban board and a study timetable.",
-  "start_url": "./?mode=real#/home",
+  "start_url": "./#/home",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6f3e9",
