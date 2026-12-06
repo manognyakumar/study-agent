@@ -576,9 +576,10 @@
       b += `<div class="r-panel is-plain r-imp" style="padding:10px 12px;gap:6px">
         <div style="display:flex;gap:8px;align-items:center"><button type="button" class="r-box" data-tap="r:act:imp-toggle:${i}" role="checkbox" aria-checked="${x.sel}" aria-label="${x.kind === 'update' ? 'Update' : 'Add'} ${esc(x.title)}">${x.sel ? '☑' : '☐'}</button>
           <input class="r-input" style="min-height:38px;font-size:14px;font-weight:600" name="title" data-i="${i}" maxlength="80" value="${esc(x.title)}" aria-label="Title"${x.kind === 'update' ? ' readonly' : ''}></div>
-        <div style="display:flex;gap:6px"><input class="r-input" style="min-height:38px;font-size:14px;flex:1.3" type="date" name="due" data-i="${i}" value="${esc(x.due)}" aria-label="Due date for ${esc(x.title)}">
+        <div style="display:flex;gap:6px"><input class="r-input" style="min-height:38px;font-size:14px;flex:1.6" type="date" name="due" data-i="${i}" value="${esc(x.due)}" aria-label="Due date for ${esc(x.title)}">
           ${x.kind === 'new' ? `<select class="r-input" style="min-height:38px;font-size:14px;flex:1" name="hours" data-i="${i}" aria-label="Hours for ${esc(x.title)}">${HOURS.map((h) => `<option value="${h}"${x.hours === h ? ' selected' : ''}>${hoursShort(h)}</option>`).join('')}</select>
-          <select class="r-input" style="min-height:38px;font-size:14px;flex:1.2" name="course" data-i="${i}" aria-label="Course for ${esc(x.title)}">${courseOpts(x.course)}</select>` : ''}</div>
+` : ''}</div>
+        ${x.kind === 'new' ? `<select class="r-input" style="min-height:38px;font-size:14px" name="course" data-i="${i}" aria-label="Course for ${esc(x.title)}">${courseOpts(x.course)}</select>` : ''}
         ${note ? `<p class="r-sm" style="color:${x.kind === 'update' ? 'var(--c-violetInk)' : 'var(--c-muted)'}">${note}</p>` : ''}</div>`;
     });
     const nNew = sel.filter((x) => x.kind === 'new').length, nUpd = sel.filter((x) => x.kind === 'update').length;
