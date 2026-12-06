@@ -18,7 +18,8 @@ test('Flow 1 · confirm deadlines, edit one, confirm, undo', async ({ page }) =>
   await tap(page, 'Confirm selected (2)');
   await see(page, 'Deadlines added', 'Undo'); await notSee(page, 'Detected for you');
   await nav(page, 'Home'); await on(page, 'Dashboard');
-  await see(page, '64%', 'Math Quiz review', 'HW3 Prototyping', '50%', '82%');
+  // overall = average of the courses: (50 + 82 + 40 + 75) / 4 = 61.75 → 62% (Figma showed 64%)
+  await see(page, '62%', 'Math Quiz review', 'HW3 Prototyping', '50%', '82%');
   await nav(page, 'Add'); await tap(page, 'Undo');
   await see(page, 'Confirm selected (2)'); await nav(page, 'Home');
   await see(page, '66%', '60%', '90%'); await notSee(page, 'HW3 Prototyping');

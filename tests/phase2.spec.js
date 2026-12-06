@@ -163,8 +163,8 @@ test.describe('4 · Any card can be marked done and reopened', () => {
     await button(page, 'Mark Reading notes as done').click();
     await expect(column(page, 'done')).toContainText('Reading notes');
     await expect(card(page, 'Reading notes')).toContainText('Completed Oct 26');
-    // MATH 101: 90% + (100 − 90) × 1 h done / 2 h (Reading notes + Math Quiz) = 95%; overall 66 + 5/4 ≈ 67%
-    await nav(page, 'Home'); await see(page, '67%', '95%');
+    // MATH 101: 90% + (100 − 90) × 1 h done / 2 h (Reading notes + Math Quiz) = 95%; overall (60 + 95 + 40 + 75) / 4 = 67.5 → 68%
+    await nav(page, 'Home'); await see(page, '68%', '95%');
     await nav(page, 'Plan'); await button(page, 'Reopen Reading notes').click();
     await expect(column(page, 'progress')).toContainText('Reading notes');
     await nav(page, 'Home'); await see(page, '66%', '90%');
@@ -175,7 +175,7 @@ test.describe('4 · Any card can be marked done and reopened', () => {
     await nav(page, 'Home'); await tap(page, 'ISTE 120'); await on(page, 'Course details');
     await button(page, 'Mark Essay outline as done').click();
     await see(page, 'Completed Oct 26 · 2 h');
-    // ISTE 120: 40% + 60 × 2 h / 6 h (Essay + Project Draft + Midterm Review) = 60%; overall 66 + 20/4 = 71%
+    // ISTE 120: 40% + 60 × 2 h / 6 h (Essay + Project Draft + Midterm Review) = 60%; overall (60 + 90 + 60 + 75) / 4 = 71.25 → 71%
     await see(page, 'ISTE 120 · 60%');
     await nav(page, 'Home'); await see(page, '71%'); await notSee(page, 'Essay outline');
     const bar = screen(page).locator('[data-w]');

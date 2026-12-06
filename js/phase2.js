@@ -28,7 +28,9 @@
     cTitle: '119:105', cCourse: '119:106', cDate: '119:107', cHours: '119:108',
     saved0: '119:137', saved1: '119:140',
     isteBarW: '200:109', isteBarColor: '200:110', isteWarn: '200:111', citWarn: '200:112',
+    readingDay: '119:78', readingInfo: '119:79', labDate: '119:104', rit: '178:138', remText: '119:99',
   };
+  const SYL = ['119:120', '119:123', '119:126', '119:129', '119:132'];   // which syllabus milestones are ticked
   const STITLE = ['119:122', '119:125', '119:128', '119:131', '119:134'];
 
   // Figma tap IDs this file builds on
@@ -41,15 +43,21 @@
     move: '116:348', markDone: '200:146', reopen: '200:148',
     draftCard: { todo: '116:344', progress: '175:110', done: '200:132' }, readingCard: '116:350',
     wedPills: ['116:427', '188:116', '116:334'], thuPills: ['116:430', '188:119'],
+    moveReading: '116:551', addSelected: '116:1262', linkRit: '116:1144', cancelRit: '116:1146', importProjectDraft: '116:610',
     courseRows: { 'CIT 260': '116:118', 'MATH 101': '116:124', 'ISTE 120': '116:130', 'CSEC 140': '116:136' },
   };
 
-  const WEEK = [
-    ['Monday', 'October 26'], ['Tuesday', 'October 27'], ['Wednesday', 'October 28'], ['Thursday', 'October 29'],
-    ['Friday', 'October 30'], ['Saturday', 'October 31'], ['Sunday', 'November 1'],
-  ].map(([day, date], i) => ({
-    i, day, long: `${day}, ${date}`, md: date.slice(0, 3) + ' ' + date.split(' ')[1], short: `${day.slice(0, 3)} ${date.slice(0, 3)} ${date.split(' ')[1]}`,
-  }));
+  const DAYN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  // Day 0 is Monday, October 26, 2026. Days 0–6 are the sample week; later days hold coursework due after it.
+  const CAL = Array.from({ length: 60 }, (_, i) => {
+    const d = new Date(2026, 9, 26 + i); const day = DAYN[d.getDay()]; const mon = MONN[d.getMonth()];
+    return { i, day, long: `${day}, ${mon} ${d.getDate()}`, md: `${mon.slice(0, 3)} ${d.getDate()}`, short: `${day.slice(0, 3)} ${mon.slice(0, 3)} ${d.getDate()}` };
+  });
+  const WEEK = CAL.slice(0, 7);
+  const LAST = 6;   // last day of the sample week
+  // Syllabus milestones (Syllabus imported screen): due days; #1 is Lab Report 2, which CSEC 140 already has
+  const MS_DUE = [7, null, 22, 38, 50];
   const COURSES = [
     { code: 'CIT 260', pct: '119:71', sel: '119:119' },
     { code: 'MATH 101', pct: '119:72', sel: '119:118' },
@@ -59,7 +67,6 @@
   // Pending coursework the course details list but this week's board doesn't; it counts toward a course's hours.
   // Math Quiz and HW3 join the board once confirmed on Add deadlines, so they only count here until then.
   const offBoardHours = (S, code) => ({
-    'ISTE 120': 2, /* Midterm Review */ 'CSEC 140': 2, /* Lab Report 2 */
     'MATH 101': S[V.saved0] ? 0 : 1, /* Math Quiz */ 'CIT 260': S[V.saved1] ? 0 : 3, /* HW3 Prototyping */
   }[code] || 0);
   const EVENTS = [{ day: 3, title: 'Sketch review', start: 14, hours: 1 }]; // fixed class events (Figma: Thu 2:00–3:00 PM)
@@ -69,9 +76,9 @@
 
   let api = null;
   let m = fresh();
-  let ui = { edit: null, err: '', speech: null, fieldOpened: false };
+  let ui = { edit: null, err: '', speech: null, fieldOpened: false, prev: null };
 
-  function fresh() { return { cols: {}, custom: [], doneSeq: {}, seq: 0, day: 2 }; }
+  function fresh() { return { cols: {}, custom: [], doneSeq: {}, seq: 0, day: 2, miles: [] }; }
 
   /* ---------- formatting ---------- */
   const fmtNum = (h) => String(Math.round(h * 10) / 10);
@@ -79,8 +86,8 @@
   const hoursShort = (h) => `${fmtNum(h)} h`;
   const parseHours = (s) => parseFloat(String(s)) || 0;
   const pct = (s) => parseFloat(String(s)) || 0;
-  const dayByLong = (s) => WEEK.findIndex((d) => d.long === s);
-  const dayByShort = (s) => WEEK.findIndex((d) => d.short === s);
+  const dayByLong = (s) => CAL.findIndex((d) => d.long === s);
+  const dayByShort = (s) => CAL.findIndex((d) => d.short === s);
   function clock(h) { const hh = Math.floor(h); return `${((hh + 11) % 12) + 1}:${h % 1 ? '30' : '00'}`; }
   const span = (s, h) => `${clock(s)}–${clock(s + h)} ${s + h >= 12 ? 'PM' : 'AM'} · ${hoursShort(h)}`;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -98,7 +105,15 @@
     if (S[V.saved0]) list.push({ id: 'mathquiz', title: S[V.mathTitle], course: 'MATH 101', due: Math.max(0, dayByShort(S[V.mathShort])), hours: 1, col: col('mathquiz') });
     if (S[V.saved1]) list.push({ id: 'hw3', title: 'HW3 Prototyping', course: 'CIT 260', due: 2, hours: 3, col: col('hw3') });
     m.custom.forEach((c) => list.push(Object.assign({}, c, { col: col(c.id) })));
+    // Coursework due after this week (Course details lists it); syllabus milestones join it once imported
+    const miles = m.miles || [];
+    const lab = dayByShort(String(S[V.labDate]).replace(/^Due\s+/, '').split(' · ')[0]);
+    const labMile = miles.find((x) => x.i === 1);
+    list.push({ id: 'midterm', title: 'Midterm Review', course: 'ISTE 120', due: 11, hours: 2, col: col('midterm') });
+    list.push({ id: 'lab2', title: labMile ? labMile.title : 'Lab Report 2', course: 'CSEC 140', due: lab < 0 ? 17 : lab, hours: 2, col: col('lab2'), board: !!labMile });
+    miles.filter((x) => x.i !== 1).forEach((x) => list.push({ id: 'ms' + x.i, title: x.title, course: 'CSEC 140', due: MS_DUE[x.i], hours: 1, col: col('ms' + x.i), board: true }));
     list.forEach((t) => { if (t.col === 'done' && !t.doneText) t.doneText = 'Completed Oct 26'; });
+    list.filter((t) => t.day == null && t.due > LAST).forEach((t) => { t.day = -1; });   // not this week's study blocks
     // Tasks without a fixed day get the earliest day before their due date with room left (done tasks keep their slot)
     const load = WEEK.map((d) => EVENTS.filter((e) => e.day === d.i).reduce((a, e) => a + e.hours, 0));
     list.filter((t) => t.day != null).forEach((t) => { load[t.day] += t.hours; });
@@ -112,6 +127,8 @@
     return list;
   }
   const pending = (t) => t.col !== 'done';
+  // On the Kanban: this week's work, imported milestones, and anything already started or finished
+  const onBoard = (t) => t.board || t.due == null || t.due <= LAST || t.col !== 'todo';
 
   // One day of the timetable: fixed events, then study blocks packed from 1:00 PM
   function dayPlan(S, day) {
@@ -152,9 +169,9 @@
       const total = mine.reduce((a, t) => a + t.hours, 0) + offBoardHours(S, c.code);
       const done = mine.filter((t) => t.col === 'done' && t.id !== 'draft').reduce((a, t) => a + t.hours, 0);
       const gain = total ? (100 - base) * done / total : 0;
-      out[c.code] = Math.round(base + gain); sum += gain;
+      out[c.code] = Math.round(base + gain); sum += out[c.code];
     });
-    out.overall = Math.round(pct(S[V.health]) + sum / COURSES.length);
+    out.overall = Math.round(sum / COURSES.length);
     return out;
   }
   const barColor = (p) => (p >= 70 ? '#2f8f5b' : '#d99a1e');
@@ -231,6 +248,11 @@
       return true;
     }
     if (id === T.stopRecording) stopSpeech(true);
+    if (id === T.moveReading && S[V.shifted]) {   // the button reads "Move back to Wednesday" once moved
+      Object.assign(S, { [V.readingDay]: 'Wednesday, October 28', [V.readingInfo]: 'Wed · 1 h', [V.shifted]: false });
+      api.show('Plan Hub');
+      return true;
+    }
     return false;
   }
   function blankCapture() { return { [V.cTitle]: '', [V.cCourse]: 'CIT 260', [V.cDate]: WEEK[1].long, [V.cHours]: hoursLong(1) }; }
@@ -240,7 +262,14 @@
   // After the Figma rules ran (before navigation)
   function afterTap(id, nav) {
     const S = api.state;
-    if (nav.to && nav.to !== api.screen) { ui.edit = null; ui.err = ''; }
+    // "Detected from myCourses" needs myCourses: when it's disconnected, the Add tab asks to link it first
+    if (nav.to === 'Add deadlines' && !S[V.rit] && id !== T.linkRit) nav.to = 'Link myCourses';
+    // Cancel on Link myCourses goes back where you came from (Figma always went to the first-run screen)
+    if (id === T.cancelRit && ui.prev && ui.prev !== 'Link myCourses') nav.to = ui.prev;
+    if (id === T.addSelected && nav.to === 'Syllabus imported') {
+      m.miles = SYL.map((v, i) => (S[v] ? { i, title: String(S[STITLE[i]]) } : null)).filter(Boolean);
+    }
+    if (nav.to && nav.to !== api.screen) { ui.prev = api.screen; ui.edit = null; ui.err = ''; }
     if (id in T.reviewRows) { ui.edit = T.reviewRows[id]; ui.fieldOpened = true; }
     if (T.wedPills.includes(id)) m.day = 2;
     if (T.thuPills.includes(id)) m.day = 3;
@@ -309,6 +338,13 @@
     'Edit milestone': renderEditMilestone,
     Listening: renderListening,
     Settings: renderSettings,
+    'Reading notes': (root, S) => { if (S[V.shifted]) setText(root.querySelector(`[data-tap="${T.moveReading}"]`), 0, 'Move back to Wednesday'); },
+    'Add deadlines': (root) => {
+      // Project Draft is already on the board; confirming it links the syllabus date, it doesn't add a copy
+      const row = root.querySelector(`[data-tap="${T.importProjectDraft}"]`);
+      const where = row && [...row.querySelectorAll('p')].find((p) => p.textContent.startsWith('ISTE 120'));
+      if (where) where.textContent = 'ISTE 120 · Fri Oct 30 · on your board';
+    },
   };
 
   /* Item 3 + 4: the Kanban board is drawn from the task model */
@@ -318,13 +354,14 @@
     ['New captured task', 'Math Quiz', 'HW3 Prototyping'].forEach((n) => off(root.querySelector(`[data-name="${n}"]`)));
     const cols = [...root.querySelectorAll('.kxtyqqc > .kcu866e')];
     root.querySelector('.kxtyqqc').classList.add('p2-board');
-    const list = tasks(S);
+    const list = tasks(S).filter(onBoard);
     cols.forEach((colEl, ci) => {
       const col = COLS[ci];
       colEl.classList.add('p2-col'); colEl.dataset.col = col;
       [...colEl.children].slice(1).forEach((n) => n.remove());   // Figma's fixed cards are replaced by the model's
       const mine = list.filter((t) => t.col === col);
       if (col === 'done') mine.sort((a, b) => (m.doneSeq[b.id] || 0) - (m.doneSeq[a.id] || 0));
+      else mine.sort((a, b) => (a.due > LAST ? a.due : 0) - (b.due > LAST ? b.due : 0));   // this week's cards keep Figma's order; later ones follow by date
       mine.forEach((t) => colEl.appendChild(card(t, tp)));
       if (col === 'done') colEl.appendChild(gen(tp.doneStatic));
     });
@@ -336,9 +373,13 @@
     const open = t.id === 'draft' ? T.draftCard[t.col] : t.id === 'reading' ? T.readingCard : null;
     // cards without a detail screen are not buttons; they move by drag or their action button
     const c = gen(open ? tp.card : tp.card.replace(/^<button/, '<div').replace(/<\/button>$/, '</div>'));
-    const info = t.col === 'done' ? t.doneText : t.id === 'reading' ? `${WEEK[t.day].short.slice(0, 3)} · ${hoursShort(t.hours)}` : `${WEEK[t.due].short} · ${hoursShort(t.hours)}`;
+    const info = t.col === 'done' ? t.doneText : t.id === 'reading' ? `${WEEK[t.day].short.slice(0, 3)} · ${hoursShort(t.hours)}` : `${CAL[t.due].short} · ${hoursShort(t.hours)}`;
     setText(c, 0, t.title); setText(c, 1, t.course); setText(c, 2, info);
-    if (open) c.dataset.tap = open; else { c.removeAttribute('data-tap'); c.classList.add('p2-static'); }
+    if (open) c.dataset.tap = open;
+    else {
+      c.removeAttribute('data-tap'); c.classList.add('p2-static');
+      const icons = c.querySelectorAll('i.ic'); if (icons.length > 1) icons[icons.length - 1].remove();   // no detail screen, so no edit pencil
+    }
     c.setAttribute('aria-label', `${t.title}, ${t.course}, ${COL_NAME[t.col]}. ${info}`);
     wrap.appendChild(c);
     const label = t.col === 'todo' ? 'Move' : t.col === 'progress' ? 'Mark done' : 'Reopen';
@@ -438,13 +479,21 @@
     if (byId.hw3 && byId.hw3.col === 'done') off(root.querySelector('[data-name="HW3 Prototyping"]'));
     const hw3 = root.querySelector('[data-name="HW3 Prototyping"]');
     let after = hw3;
-    list.filter((t) => t.id.startsWith('c') && pending(t)).forEach((t) => {
+    list.filter((t) => /^c\d/.test(t.id) && pending(t) && t.due <= LAST).forEach((t) => {
       const el = gen(tp.dueRow);
-      setText(el, 0, t.title); setText(el, 1, WEEK[t.due].short);
+      setText(el, 0, t.title); setText(el, 1, CAL[t.due].short);
       el.lastElementChild.replaceWith(html(tp.chips[t.course]));
       after.after(el); after = el;
     });
-    const due = list.filter((t) => t.due != null && pending(t)).length;
+    const due = list.filter((t) => t.due != null && t.due <= LAST && pending(t)).length;
+    // Reminders (Settings: 1 or 2 days before): what's due that soon
+    const ahead = parseInt(S[V.remText], 10) || 1;
+    const soon = list.filter((t) => pending(t) && t.due != null && t.due - TODAY >= 0 && t.due - TODAY <= ahead).sort((a, b) => a.due - b.due);
+    if (soon.length) {
+      const what = `${soon[0].title} is due ${soon[0].due === TODAY ? 'today' : soon[0].due === TODAY + 1 ? 'tomorrow' : CAL[soon[0].due].day}`;
+      const box = gen(`<div class="kb9yf38 p2-remind" role="status"><p class="t kdyxcv">⏰ ${esc(what)}${soon.length > 1 ? ` (+${soon.length - 1} more)` : ''}</p></div>`);
+      root.querySelector('.kk2h2s4').after(box);
+    }
     const empty = root.querySelector('[data-name="Due empty (no confirmed items)"]');
     empty.classList.toggle('is-hidden', due > 0);
     empty.querySelector('[data-name="All caught up"]').classList.toggle('is-hidden', due > 0);
@@ -455,7 +504,9 @@
     const tp = templates();
     content(root).classList.add('p2-scroll');
     const code = S[V.courseName];
-    const list = tasks(S).filter((t) => t.course === code && t.id !== 'draft' && t.id !== 'reading');
+    const list = tasks(S).filter((t) => t.course === code && t.id !== 'draft' && t.id !== 'reading').sort((a, b) => a.due - b.due);
+    off(root.querySelector('[data-name="Midterm Review"]'));   // drawn from the model below
+    off(root.querySelector('[data-name="Lab Report 2"]'));
     const back = root.querySelector('[data-tap="116:248"]');
     const pendAnchor = root.querySelector('[data-name="Completed"]');
     let doneHead = code === 'ISTE 120' ? null : gen('<div class="kk2h2s4"><p class="t k15lb4cl">Completed</p></div>');
@@ -466,7 +517,7 @@
       }
       if (pending(t)) {
         const el = gen(tp.pendRow);
-        setText(el, 1, t.title); setText(el, 2, `Due ${WEEK[t.due].short} · ${hoursShort(t.hours)}`);
+        setText(el, 1, t.title); setText(el, 2, `Due ${CAL[t.due].short} · ${hoursShort(t.hours)}`);
         const n = t.due - TODAY; setText(el, 3, n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`);
         checkbox(el, t, `Mark ${t.title} as done`);
         pendAnchor.before(el);
@@ -678,7 +729,7 @@
     } catch (e) { return null; }
   }
   function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } }
-  function reset() { m = fresh(); ui = { edit: null, err: '', speech: null, fieldOpened: false }; clearSaved(); }
+  function reset() { m = fresh(); ui = { edit: null, err: '', speech: null, fieldOpened: false, prev: null }; clearSaved(); }
   function resetAll() {
     const here = api.screen;
     reset(); api.resetData(); api.show(here);
